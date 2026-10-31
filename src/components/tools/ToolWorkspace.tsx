@@ -105,8 +105,16 @@ export function ToolWorkspace({
   }, []);
 
   const addFiles = async (incoming: File[]) => {
+    // Naturally sort incoming batch if the tool allows multiple files (e.g. JPG to PDF, Merge PDF)
+    // so Windows/OS drag-and-drop quirks (where dragging from a middle file puts it first) do not scramble order.
+    const sortedIncoming = tool.multiple
+      ? [...incoming].sort((a, b) =>
+          a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }),
+        )
+      : incoming;
+
     const existing = activeFiles;
-    const next = tool.multiple ? [...existing, ...incoming] : incoming.slice(0, 1);
+    const next = tool.multiple ? [...existing, ...sortedIncoming] : sortedIncoming.slice(0, 1);
     const error = validate(next, tool);
     if (error) {
       setMessage(error);
@@ -116,7 +124,7 @@ export function ToolWorkspace({
 
     if (imageMode) {
       const added: ImageItem[] = [];
-      for (const [index, file] of incoming.entries()) {
+      for (const [index, file] of sortedIncoming.entries()) {
         let url: string = "";
         let size = { width: 0, height: 0 };
         try {
@@ -150,6 +158,30 @@ export function ToolWorkspace({
     }
     setMessage(null);
     setStatus("ready");
+  };
+
+  const handleSortImages = (direction: "asc" | "desc") => {
+    setItems((current) =>
+      [...current].sort((a, b) => {
+        const cmp = a.file.name.localeCompare(b.file.name, undefined, {
+          numeric: true,
+          sensitivity: "base",
+        });
+        return direction === "asc" ? cmp : -cmp;
+      }),
+    );
+  };
+
+  const handleSortFiles = (direction: "asc" | "desc") => {
+    setFiles((current) =>
+      [...current].sort((a, b) => {
+        const cmp = a.name.localeCompare(b.name, undefined, {
+          numeric: true,
+          sensitivity: "base",
+        });
+        return direction === "asc" ? cmp : -cmp;
+      }),
+    );
   };
 
   const run = async () => {
@@ -338,6 +370,7 @@ export function ToolWorkspace({
               <ImageGrid
                 items={items}
                 onPreview={setPreview}
+                onSortByName={handleSortImages}
                 onRotate={(id) =>
                   setItems((current) =>
                     current.map((item) =>
@@ -398,6 +431,7 @@ export function ToolWorkspace({
               <FileList
                 files={files}
                 reorder={tool.reorder}
+                onSortByName={handleSortFiles}
                 onRemove={(index) => {
                   const next = files.filter((_, i) => i !== index);
                   setFiles(next);

@@ -156,8 +156,7 @@ export async function generatePdfThumbnail(file: File): Promise<Blob> {
   const context = canvas.getContext("2d");
   if (!context) throw new ProcessingError("Your browser blocked the canvas used for rendering.");
   context.fillStyle = "#ffffff";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  await page.render({ canvasContext: context, viewport }).promise;
+  await page.render({ canvasContext: context, viewport, canvas } as any).promise;
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
       (blob) => {
@@ -483,9 +482,9 @@ export const rotatePdf: Operation = async (files, { onProgress, onStage, options
   onStage?.("Reading PDF pages...");
   const doc = await readPdf(file);
   const pages = doc.getPages();
-  const raw = (options?.["pages"] || "").trim();
+  const raw = String(options?.["pages"] ?? "").trim();
   const selected = raw
-    ? new Set(raw.split(",").flatMap((chunk) => parseRanges(chunk, pages.length).flat()))
+    ? new Set(raw.split(",").flatMap((chunk: string) => parseRanges(chunk, pages.length).flat()))
     : null;
 
   pages.forEach((page, index) => {

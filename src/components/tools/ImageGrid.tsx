@@ -2,6 +2,8 @@ import { useState, useMemo, useRef } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowDownAZ,
+  ArrowUpAZ,
   RotateCw,
   RotateCcw,
   X,
@@ -44,6 +46,8 @@ type Props = {
   /** Selective page targeting string (e.g. "1, 3, 5-8") */
   pageSelection?: string;
   onPageSelectionChange?: (pages: string) => void;
+  /** Sort images by filename */
+  onSortByName?: (direction: "asc" | "desc") => void;
 };
 
 export function ImageGrid({
@@ -62,6 +66,7 @@ export function ImageGrid({
   onRename,
   pageSelection = "",
   onPageSelectionChange,
+  onSortByName,
 }: Props) {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [overIndex, setOverIndex] = useState<number | null>(null);
@@ -366,18 +371,43 @@ export function ImageGrid({
       {/* Workspace Header & Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-3">
         <div>
-          <p className="text-sm font-bold text-forest">
-            {items.length} {items.length === 1 ? "image" : "images"}
-            <span className="ml-1.5 text-xs font-normal text-muted-foreground">
+          <p className="text-sm font-bold text-forest flex items-center gap-2">
+            <span>{items.length} {items.length === 1 ? "image" : "images"}</span>
+            <span className="text-xs font-normal text-muted-foreground">
               ({formatBytes(totalBytes)} total)
             </span>
           </p>
           <p className="text-xs text-muted-foreground">
-            Drag cards or use arrows to change the PDF page order.
+            Arranged in PDF page order. Drag cards or use Earlier / Later to rearrange.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {items.length > 1 && onSortByName && (
+            <div className="flex items-center rounded-xl border border-border/80 bg-card p-0.5 shadow-xs">
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={() => onSortByName("asc")}
+                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-mint hover:text-forest disabled:opacity-50"
+                title="Sort pages alphabetically 1 to 9 (A-Z)"
+              >
+                <ArrowDownAZ className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                Sort 1→9
+              </button>
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={() => onSortByName("desc")}
+                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-mint hover:text-forest disabled:opacity-50"
+                title="Sort pages in reverse 9 to 1 (Z-A)"
+              >
+                <ArrowUpAZ className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                Sort 9→1
+              </button>
+            </div>
+          )}
+
           {onRotateAll && items.length > 0 && (
             <button
               type="button"
@@ -420,10 +450,12 @@ export function ImageGrid({
               if (disabled) return;
               setDragIndex(index);
               event.dataTransfer.effectAllowed = "move";
+              event.dataTransfer.setData("text/plain", `${index}`);
             }}
             onDragOver={(event) => {
               if (disabled || dragIndex === null) return;
               event.preventDefault();
+              event.dataTransfer.dropEffect = "move";
               setOverIndex(index);
             }}
             onDragLeave={() => setOverIndex((current) => (current === index ? null : current))}
@@ -437,64 +469,81 @@ export function ImageGrid({
               setDragIndex(null);
               setOverIndex(null);
             }}
-            className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card shadow-soft transition-all duration-200 ${
-              dragIndex === index ? "scale-[0.97] opacity-50 ring-2 ring-primary" : ""
+            className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card shadow-soft transition-all duration-200 select-none ${
+              dragIndex === index ? "scale-[0.97] opacity-40 ring-2 ring-primary" : ""
             } ${
               overIndex === index && dragIndex !== index
-                ? "border-primary ring-2 ring-primary/40"
+                ? "border-primary ring-2 ring-primary/50 bg-mint/15"
                 : "border-border/80"
             } ${disabled ? "opacity-60" : "cursor-grab active:cursor-grabbing"}`}
           >
             {/* Page number badge */}
             {!hideBadge && (
-              <span className="absolute left-2 top-2 z-10 rounded-lg bg-card/95 px-2 py-0.5 text-xs font-bold text-foreground shadow-soft backdrop-blur-xs">
+              <span className="absolute left-2.5 top-2.5 z-10 flex items-center gap-1.5 rounded-lg bg-card/95 px-2.5 py-1 text-xs font-bold text-foreground shadow-soft backdrop-blur-xs border border-border/60">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                 Page {index + 1}
               </span>
             )}
 
             {/* Top action buttons */}
-            <div className="absolute right-2 top-2 z-10 flex gap-1">
+            <div className="absolute right-2.5 top-2.5 z-10 flex items-center gap-1">
               <button
                 type="button"
                 disabled={disabled}
-                onClick={() => onRotate(item.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRotate(item.id);
+                }}
                 title={`Rotate ${item.file.name} 90° clockwise`}
                 aria-label={`Rotate page ${index + 1} 90 degrees clockwise`}
-                className="rounded-lg bg-card/95 p-1.5 text-foreground shadow-soft transition-colors hover:bg-primary hover:text-white focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
+                className="rounded-lg bg-card/95 p-1.5 text-foreground shadow-soft transition-colors hover:bg-primary hover:text-white focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 border border-border/60"
               >
-                <RotateCw className="h-4 w-4" aria-hidden="true" />
+                <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 disabled={disabled}
-                onClick={() => onRemove(item.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onPreview(item);
+                }}
+                title={`Preview ${item.file.name} full size`}
+                aria-label={`Preview page ${index + 1} full size`}
+                className="rounded-lg bg-card/95 p-1.5 text-foreground shadow-soft transition-colors hover:bg-primary hover:text-white focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 border border-border/60"
+              >
+                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRemove(item.id);
+                }}
                 title={`Remove ${item.file.name}`}
                 aria-label={`Remove page ${index + 1}`}
-                className="rounded-lg bg-card/95 p-1.5 text-foreground shadow-soft transition-colors hover:bg-destructive hover:text-white focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
+                className="rounded-lg bg-card/95 p-1.5 text-foreground shadow-soft transition-colors hover:bg-destructive hover:text-white focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 border border-border/60"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Thumbnail preview button */}
-            <button
-              type="button"
+            {/* Thumbnail area (draggable) */}
+            <div
+              className="relative flex h-36 w-full items-center justify-center p-3 bg-mint/35 hover:bg-mint/60 transition-colors sm:h-40 cursor-grab active:cursor-grabbing"
               onClick={() => onPreview(item)}
-              aria-label={`Preview ${item.file.name} full size`}
-              className="relative flex h-36 w-full items-center justify-center p-2 bg-mint/40 hover:bg-mint/70 transition-colors sm:h-40"
+              title="Click to preview or drag card to reorder"
             >
               <img
                 src={item.url}
                 alt={item.file.name}
+                draggable={false}
                 loading="lazy"
                 decoding="async"
-                className="max-h-full max-w-full object-contain transition-transform duration-200"
+                className="pointer-events-none max-h-full max-w-full object-contain transition-transform duration-200 select-none"
                 style={{ transform: `rotate(${item.rotation}deg)` }}
               />
-              <span className="absolute bottom-2 right-2 rounded-md bg-card/80 p-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">
-                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-            </button>
+            </div>
 
             {/* Card footer details & reorder buttons */}
             <div className="border-t border-border/80 bg-card p-2.5">
@@ -552,25 +601,33 @@ export function ImageGrid({
               </div>
 
               {items.length > 1 && (
-                <div className="mt-2 flex items-center justify-between gap-1 border-t border-border/60 pt-1.5">
+                <div className="mt-2 flex items-center justify-between gap-1.5 border-t border-border/60 pt-2">
                   <button
                     type="button"
                     disabled={disabled || index === 0}
-                    onClick={() => move(index, index - 1)}
-                    title="Move earlier"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      move(index, index - 1);
+                    }}
+                    title="Move page earlier"
                     aria-label={`Move page ${index + 1} earlier`}
-                    className="flex flex-1 items-center justify-center rounded-lg border border-border p-1 text-muted-foreground transition-colors hover:bg-secondary disabled:opacity-30"
+                    className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-border/80 bg-background py-1.5 px-2 text-xs font-semibold text-muted-foreground transition-all hover:bg-secondary hover:text-foreground disabled:opacity-30 disabled:pointer-events-none"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Earlier</span>
                   </button>
                   <button
                     type="button"
                     disabled={disabled || index === items.length - 1}
-                    onClick={() => move(index, index + 1)}
-                    title="Move later"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      move(index, index + 1);
+                    }}
+                    title="Move page later"
                     aria-label={`Move page ${index + 1} later`}
-                    className="flex flex-1 items-center justify-center rounded-lg border border-border p-1 text-muted-foreground transition-colors hover:bg-secondary disabled:opacity-30"
+                    className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-border/80 bg-background py-1.5 px-2 text-xs font-semibold text-muted-foreground transition-all hover:bg-secondary hover:text-foreground disabled:opacity-30 disabled:pointer-events-none"
                   >
+                    <span>Later</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
