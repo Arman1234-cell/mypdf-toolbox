@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Clock,
   Download,
+  Eye,
   Loader2,
   RefreshCw,
   ShieldCheck,
@@ -12,9 +13,17 @@ import {
 import { UploadZone } from "./UploadZone";
 import { FileList } from "./FileList";
 import { ImageGrid, ImageLightbox, type ImageItem } from "./ImageGrid";
+import { PdfPreviewModal } from "./PdfPreviewModal";
 import { formatBytes } from "@/lib/format";
 import { track } from "@/lib/analytics";
-import { operations, ProcessingError, type ProcessedOutput } from "@/lib/pdf/operations";
+import {
+  operations,
+  ProcessingError,
+  getPdfPagesAsImages,
+  generatePdfThumbnail,
+  type ProcessedOutput,
+  type PdfPagePreview,
+} from "@/lib/pdf/operations";
 import { isImageWorkspace, type ToolDefinition } from "@/lib/tools";
 import { RelatedTools } from "./ToolSections";
 
@@ -58,6 +67,10 @@ export function ToolWorkspace({
   const [files, setFiles] = useState<File[]>([]);
   const [items, setItems] = useState<ImageItem[]>([]);
   const [preview, setPreview] = useState<ImageItem | null>(null);
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const [pdfPages, setPdfPages] = useState<PdfPagePreview[]>([]);
+  const [pdfPreviewPage, setPdfPreviewPage] = useState<number | null>(null);
+  const [isGeneratingPreviews, setIsGeneratingPreviews] = useState(false);
   const [status, setStatus] = useState<Status>("empty");
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState<string | null>(null);
@@ -84,13 +97,31 @@ export function ToolWorkspace({
     },
     [],
   );
+  useEffect(
+    () => () => {
+      pdfPages.forEach((p) => URL.revokeObjectURL(p.url));
+    },
+    [pdfPages],
+  );
 
   const activeFiles = imageMode ? items.map((item) => item.file) : files;
+
+  const handleRearrange = useCallback(() => {
+    setPdfPreviewPage(null);
+    setStatus("ready");
+    setMessage(null);
+  }, []);
 
   const reset = useCallback(() => {
     setFiles([]);
     setItems([]);
     setPreview(null);
+    setPreviewIndex(null);
+    setPdfPreviewPage(null);
+    setPdfPages((current) => {
+      current.forEach((page) => URL.revokeObjectURL(page.url));
+      return [];
+    });
     setOutputs([]);
     setUrls((current) => {
       current.forEach((url) => URL.revokeObjectURL(url));
@@ -129,7 +160,6 @@ export function ToolWorkspace({
         let size = { width: 0, height: 0 };
         try {
           if (tool.slug === "rotate-pdf") {
-            const { generatePdfThumbnail } = await import("@/lib/pdf/operations");
             const blob = await generatePdfThumbnail(file);
             url = URL.createObjectURL(blob);
             size = await readImageSize(url);
@@ -234,11 +264,31 @@ export function ToolWorkspace({
       });
 
       setOutputs(smartResult);
-      setUrls(smartResult.map((output) => URL.createObjectURL(output.blob)));
+      const generatedUrls = smartResult.map((output) => URL.createObjectURL(output.blob));
+      setUrls(generatedUrls);
       setStatus("success");
       setProgress(1);
       setStage(null);
       track("conversion_completed", { tool: tool.slug, outputs: result.length });
+
+      // If output is a PDF, generate high-resolution page previews for the photo viewer & in-page gallery
+      const pdfOutput = smartResult.find((out) => out.name.toLowerCase().endsWith(".pdf"));
+      if (pdfOutput) {
+        setIsGeneratingPreviews(true);
+        getPdfPagesAsImages(pdfOutput.blob)
+          .then((generatedPages) => {
+            setPdfPages((prev) => {
+              prev.forEach((p) => URL.revokeObjectURL(p.url));
+              return generatedPages;
+            });
+          })
+          .catch((err) => {
+            console.warn("Could not generate PDF page thumbnails:", err);
+          })
+          .finally(() => {
+            setIsGeneratingPreviews(false);
+          });
+      }
     } catch (caught) {
       if (!(caught instanceof ProcessingError)) console.error(caught);
       const text =
@@ -369,7 +419,11 @@ export function ToolWorkspace({
             {imageMode ? (
               <ImageGrid
                 items={items}
-                onPreview={setPreview}
+                onPreview={(item) => {
+                  const idx = items.findIndex((it) => it.id === item.id);
+                  setPreviewIndex(idx !== -1 ? idx : 0);
+                  setPreview(item);
+                }}
                 onSortByName={handleSortImages}
                 onRotate={(id) =>
                   setItems((current) =>
@@ -744,7 +798,34 @@ export function ToolWorkspace({
               </div>
 
               {/* Right: action buttons */}
-              <div className="flex shrink-0 items-center gap-2.5">
+              <div className="flex flex-wrap shrink-0 items-center gap-2.5">
+                {outputs.some((o) => o.name.toLowerCase().endsWith(".pdf")) && (
+                  <button
+                    type="button"
+                    onClick={() => setPdfPreviewPage(1)}
+                    disabled={isGeneratingPreviews && pdfPages.length === 0}
+                    className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-mint/80 px-5 py-3 text-sm font-bold text-forest shadow-sm transition-all duration-300 hover:bg-primary hover:text-white hover:border-primary hover:shadow-soft active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                    title="View PDF directly in website"
+                  >
+                    {isGeneratingPreviews && pdfPages.length === 0 ? (
+                      <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                    ) : (
+                      <Eye className="h-4 w-4 text-primary" />
+                    )}
+                    <span>Preview PDF</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleRearrange}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-3 text-sm font-bold text-forest shadow-sm transition-all duration-300 hover:border-primary/40 hover:bg-secondary hover:text-primary active:scale-[0.98] cursor-pointer"
+                  title="Rearrange pages or images and re-generate"
+                >
+                  <SlidersHorizontal className="h-4 w-4 text-primary" />
+                  <span>Rearrange</span>
+                </button>
+
                 {outputs.map((output, index) => (
                   <a
                     key={output.name}
@@ -767,6 +848,75 @@ export function ToolWorkspace({
                 </button>
               </div>
             </div>
+
+            {/* Visual Page Thumbnails Gallery for Generated PDF */}
+            {pdfPages.length > 0 && (
+              <div className="mt-5 rounded-2xl border border-[#D8EDD9] bg-white/90 p-4 sm:p-5 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Eye className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <h4 className="text-sm font-bold text-forest">
+                        Document Pages ({pdfPages.length})
+                      </h4>
+                      <p className="text-xs text-muted-foreground">
+                        Click on any page to open full-size photo viewer
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPdfPreviewPage(1)}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-primary/30 bg-mint/60 px-3 py-1.5 text-xs font-bold text-forest hover:bg-primary hover:text-white transition-all shadow-xs cursor-pointer"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>View Full PDF</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleRearrange}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-forest hover:bg-secondary hover:border-primary/40 transition-all shadow-xs cursor-pointer"
+                    >
+                      <SlidersHorizontal className="h-3.5 w-3.5 text-primary" />
+                      <span>Rearrange</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 pt-2">
+                  {pdfPages.map((page) => (
+                    <button
+                      key={page.pageNumber}
+                      type="button"
+                      onClick={() => setPdfPreviewPage(page.pageNumber)}
+                      className="group relative flex flex-col items-center rounded-xl border border-border/80 bg-mint/20 p-2 transition-all duration-200 hover:border-primary hover:bg-mint/50 hover:shadow-md hover:scale-[1.03] text-left cursor-pointer"
+                    >
+                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-white shadow-xs border border-border/50 flex items-center justify-center">
+                        <img
+                          src={page.url}
+                          alt={`Page ${page.pageNumber}`}
+                          className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors flex items-center justify-center">
+                          <span className="opacity-0 group-hover:opacity-100 transition-opacity rounded-full bg-forest/80 text-white p-2 shadow-sm">
+                            <Eye className="h-4 w-4" />
+                          </span>
+                        </div>
+                      </div>
+                      <div className="mt-2 flex w-full items-center justify-between px-1">
+                        <span className="text-xs font-bold text-forest">Page {page.pageNumber}</span>
+                        <span className="text-[10px] text-muted-foreground font-medium">Click to view</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {tool.slug === "compress-pdf" && inputBytes > 0 && (
               <p className="mt-3 border-t border-border/60 pt-3 text-sm font-semibold text-foreground">
@@ -890,7 +1040,48 @@ export function ToolWorkspace({
         )}
       </div>
 
-      {preview && <ImageLightbox item={preview} onClose={() => setPreview(null)} />}
+      {/* Image Lightbox (before PDF creation — multi-image photo gallery navigation & rotation) */}
+      {previewIndex !== null && items[previewIndex] && (
+        <ImageLightbox
+          items={items}
+          currentIndex={previewIndex}
+          onNavigate={(idx) => setPreviewIndex(idx)}
+          onClose={() => setPreviewIndex(null)}
+          onRotate={(id) =>
+            setItems((current) =>
+              current.map((item) =>
+                item.id === id ? { ...item, rotation: (item.rotation + 90) % 360 } : item,
+              ),
+            )
+          }
+        />
+      )}
+
+      {/* PDF Interactive Preview Modal (after PDF creation — reader & full document viewer) */}
+      {pdfPreviewPage !== null && (
+        (() => {
+          const pdfIdx = outputs.findIndex((o) => o.name.toLowerCase().endsWith(".pdf"));
+          const pdfOutput = pdfIdx !== -1 ? outputs[pdfIdx] : outputs[0];
+          const pdfUrl = pdfIdx !== -1 ? urls[pdfIdx] : urls[0];
+          if (!pdfOutput || !pdfUrl) return null;
+          return (
+            <PdfPreviewModal
+              pages={pdfPages}
+              pdfUrl={pdfUrl}
+              fileName={pdfOutput.name}
+              initialPage={pdfPreviewPage}
+              onClose={() => setPdfPreviewPage(null)}
+              onRearrange={handleRearrange}
+              onDownload={() => {
+                const a = document.createElement("a");
+                a.href = pdfUrl;
+                a.download = pdfOutput.name;
+                a.click();
+              }}
+            />
+          );
+        })()
+      )}
 
       <p className="mt-5 flex items-center justify-center gap-2 text-xs text-muted-foreground">
         <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />

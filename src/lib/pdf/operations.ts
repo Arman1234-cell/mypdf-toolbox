@@ -168,6 +168,56 @@ export async function generatePdfThumbnail(file: File): Promise<Blob> {
   });
 }
 
+export type PdfPagePreview = {
+  pageNumber: number;
+  url: string;
+  width: number;
+  height: number;
+};
+
+/**
+ * Render PDF pages as JPEG image previews so users can inspect each page on the website.
+ */
+export async function getPdfPagesAsImages(
+  blob: Blob,
+  maxPages = 60,
+): Promise<PdfPagePreview[]> {
+  try {
+    const pdfjs = await loadPdfJs();
+    const doc = await pdfjs.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise;
+    const total = Math.min(doc.numPages, maxPages);
+    const results: PdfPagePreview[] = [];
+
+    for (let pageNumber = 1; pageNumber <= total; pageNumber++) {
+      const page = await doc.getPage(pageNumber);
+      const viewport = page.getViewport({ scale: 1.5 });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.floor(viewport.width));
+      canvas.height = Math.max(1, Math.floor(viewport.height));
+      const context = canvas.getContext("2d");
+      if (!context) continue;
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      await (page.render as any)({ canvas, canvasContext: context, viewport }).promise;
+      const pageBlob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/jpeg", 0.92),
+      );
+      if (pageBlob) {
+        results.push({
+          pageNumber,
+          url: URL.createObjectURL(pageBlob),
+          width: canvas.width,
+          height: canvas.height,
+        });
+      }
+    }
+    return results;
+  } catch (err) {
+    console.error("Error rendering PDF pages as images:", err);
+    return [];
+  }
+}
+
 /**
  * Images (JPG/PNG) -> a single PDF, one image per page.
  * `rotations[i]` is a clockwise angle in degrees (0/90/180/270) that is baked

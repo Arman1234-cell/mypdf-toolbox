@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,6 +14,10 @@ import {
   Check,
   Sparkles,
   Layers,
+  ChevronLeft,
+  ChevronRight,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import { formatBytes } from "@/lib/format";
 
@@ -640,48 +644,221 @@ export function ImageGrid({
   );
 }
 
-export function ImageLightbox({ item, onClose }: { item: ImageItem; onClose: () => void }) {
+type LightboxProps = {
+  item?: ImageItem;
+  items?: ImageItem[];
+  currentIndex?: number;
+  onClose: () => void;
+  onNavigate?: (index: number) => void;
+  onRotate?: (id: string) => void;
+};
+
+export function ImageLightbox({
+  item: singleItem,
+  items,
+  currentIndex = 0,
+  onClose,
+  onNavigate,
+  onRotate,
+}: LightboxProps) {
+  const activeList = items && items.length > 0 ? items : singleItem ? [singleItem] : [];
+  const activeIndex = Math.max(0, Math.min(currentIndex, Math.max(0, activeList.length - 1)));
+  const item = activeList[activeIndex];
+
+  const [zoom, setZoom] = useState(1);
+
+  useEffect(() => {
+    setZoom(1);
+  }, [activeIndex]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      } else if (e.key === "ArrowLeft" && onNavigate && activeIndex > 0) {
+        onNavigate(activeIndex - 1);
+      } else if (e.key === "ArrowRight" && onNavigate && activeIndex < activeList.length - 1) {
+        onNavigate(activeIndex + 1);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeIndex, activeList.length, onNavigate, onClose]);
+
+  if (!item) return null;
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`Preview of ${item.file.name}`}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-black/90 p-2 sm:p-4 md:p-6 backdrop-blur-md animate-in fade-in-50 duration-200 select-none"
     >
+      {/* Top Header Bar */}
       <div
-        className="max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-2xl bg-card p-4 shadow-lift"
+        className="w-full max-w-5xl flex flex-wrap items-center justify-between gap-3 bg-[#111c14]/90 border border-white/10 rounded-2xl px-4 py-3 shadow-2xl backdrop-blur-md text-white"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
-          <div>
-            <p className="truncate text-sm font-semibold text-foreground" title={item.file.name}>
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center rounded-md bg-primary/20 px-2 py-0.5 text-xs font-extrabold text-primary border border-primary/30">
+              Page {activeIndex + 1} of {activeList.length}
+            </span>
+            <p
+              className="truncate text-sm font-bold text-white max-w-[200px] sm:max-w-xs md:max-w-md"
+              title={item.file.name}
+            >
               {item.file.name}
             </p>
-            <p className="text-xs text-muted-foreground">
-              {formatBytes(item.file.size)}
-              {item.width > 0 ? ` · ${item.width} × ${item.height}px` : ""}
-              {item.rotation > 0 ? ` · Rotated ${item.rotation}°` : ""}
-            </p>
           </div>
+          <p className="text-xs text-white/50 mt-0.5">
+            {formatBytes(item.file.size)}
+            {item.width > 0 ? ` · ${item.width} × ${item.height}px` : ""}
+            {item.rotation > 0 ? ` · Rotated ${item.rotation}°` : ""}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {/* Zoom controls */}
+          <div className="flex items-center rounded-xl bg-white/5 border border-white/10 p-0.5 text-xs">
+            <button
+              type="button"
+              disabled={zoom <= 0.6}
+              onClick={() => setZoom((z) => Math.max(0.6, z - 0.2))}
+              className="rounded-lg p-1.5 hover:bg-white/15 transition-colors disabled:opacity-30 cursor-pointer"
+              title="Zoom out"
+            >
+              <ZoomOut className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom(1)}
+              className="px-2 font-bold hover:text-primary transition-colors text-[11px] cursor-pointer"
+              title="Reset zoom"
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              disabled={zoom >= 2.5}
+              onClick={() => setZoom((z) => Math.min(2.5, z + 0.2))}
+              className="rounded-lg p-1.5 hover:bg-white/15 transition-colors disabled:opacity-30 cursor-pointer"
+              title="Zoom in"
+            >
+              <ZoomIn className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {/* Rotate button directly in viewer */}
+          {onRotate && (
+            <button
+              type="button"
+              onClick={() => onRotate(item.id)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold hover:bg-white/15 transition-colors cursor-pointer"
+              title="Rotate 90° clockwise"
+            >
+              <RotateCw className="h-3.5 w-3.5" />
+              <span>Rotate</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onClose}
             aria-label="Close preview"
-            className="rounded-lg border border-border p-1.5 text-foreground transition-colors hover:bg-secondary"
+            className="rounded-xl border border-white/10 bg-white/5 p-2 text-white/80 hover:bg-destructive hover:text-white transition-colors cursor-pointer"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="mt-3 flex max-h-[70vh] items-center justify-center overflow-auto rounded-xl bg-mint p-4">
-          <img
-            src={item.url}
-            alt={item.file.name}
-            className="max-h-[65vh] max-w-full object-contain"
-            style={{ transform: `rotate(${item.rotation}deg)` }}
-          />
-        </div>
       </div>
+
+      {/* Main Image Stage */}
+      <div
+        className="relative my-auto w-full max-w-5xl flex-1 flex items-center justify-center overflow-hidden py-3"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {activeList.length > 1 && onNavigate && (
+          <button
+            type="button"
+            disabled={activeIndex === 0}
+            onClick={() => onNavigate(activeIndex - 1)}
+            aria-label="Previous image"
+            className="absolute left-2 sm:left-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#111c14]/80 text-white border border-white/20 shadow-2xl transition-all hover:bg-primary hover:border-primary hover:scale-105 disabled:opacity-20 disabled:pointer-events-none cursor-pointer"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+        )}
+
+        <div className="relative flex items-center justify-center max-w-full max-h-full overflow-auto rounded-2xl p-2">
+          <div
+            className="relative transition-transform duration-200"
+            style={{ transform: `scale(${zoom})`, transformOrigin: "center center" }}
+          >
+            <img
+              src={item.url}
+              alt={item.file.name}
+              draggable={false}
+              className="max-h-[64vh] max-w-full rounded-xl object-contain shadow-2xl ring-1 ring-white/15 transition-transform duration-200 select-none bg-white/5"
+              style={{ transform: `rotate(${item.rotation}deg)` }}
+            />
+          </div>
+        </div>
+
+        {activeList.length > 1 && onNavigate && (
+          <button
+            type="button"
+            disabled={activeIndex === activeList.length - 1}
+            onClick={() => onNavigate(activeIndex + 1)}
+            aria-label="Next image"
+            className="absolute right-2 sm:right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#111c14]/80 text-white border border-white/20 shadow-2xl transition-all hover:bg-primary hover:border-primary hover:scale-105 disabled:opacity-20 disabled:pointer-events-none cursor-pointer"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+        )}
+      </div>
+
+      {/* Bottom Thumbnail Strip */}
+      {activeList.length > 1 && onNavigate && (
+        <div
+          className="w-full max-w-5xl rounded-2xl bg-[#111c14]/80 border border-white/10 p-2.5 backdrop-blur-md shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-thin">
+            {activeList.map((it, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={it.id}
+                  type="button"
+                  onClick={() => onNavigate(idx)}
+                  className={`group relative shrink-0 flex flex-col items-center gap-1 rounded-xl p-1.5 transition-all cursor-pointer ${
+                    isSelected
+                      ? "bg-primary/20 ring-2 ring-primary scale-[1.03]"
+                      : "bg-white/5 hover:bg-white/10 opacity-75 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={it.url}
+                    alt={it.file.name}
+                    className="h-14 sm:h-16 w-auto rounded-lg object-contain bg-white/10 shadow-sm"
+                    style={{ transform: `rotate(${it.rotation}deg)` }}
+                  />
+                  <span
+                    className={`text-[10px] font-extrabold ${
+                      isSelected ? "text-primary font-black" : "text-white/60"
+                    }`}
+                  >
+                    Page {idx + 1}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
