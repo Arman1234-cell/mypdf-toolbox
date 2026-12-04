@@ -12,6 +12,7 @@ import {
   RefreshCw,
   ShieldCheck,
   SlidersHorizontal,
+  Sun,
 } from "lucide-react";
 import { UploadZone } from "./UploadZone";
 import { FileList } from "./FileList";
@@ -97,6 +98,7 @@ export function ToolWorkspace({
   const [watermarkEnabled, setWatermarkEnabled] = useState(false);
   const [watermarkText, setWatermarkText] = useState("CONFIDENTIAL");
   const [watermarkPosition, setWatermarkPosition] = useState("center");
+  const [exposureBoost, setExposureBoost] = useState(0);
 
   useEffect(() => {
     setIsEditingOutputName(false);
@@ -253,7 +255,54 @@ export function ToolWorkspace({
     track("conversion_started", { tool: tool.slug, files: target.length });
 
     try {
-      const result = await operations[tool.operation](target, {
+      let processedTarget = target;
+      if (imageMode && exposureBoost !== 0) {
+        setStage("Applying exposure filter...");
+        processedTarget = await Promise.all(
+          target.map(
+            (file) =>
+              new Promise<File>((resolve) => {
+                const img = new Image();
+                const url = URL.createObjectURL(file);
+                img.onload = () => {
+                  const canvas = document.createElement("canvas");
+                  canvas.width = img.naturalWidth || img.width;
+                  canvas.height = img.naturalHeight || img.height;
+                  const ctx = canvas.getContext("2d");
+                  if (ctx) {
+                    ctx.filter = `brightness(${100 + exposureBoost}%)`;
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const mime = file.type === "image/png" ? "image/png" : "image/jpeg";
+                    canvas.toBlob(
+                      (blob) => {
+                        URL.revokeObjectURL(url);
+                        if (blob) {
+                          const nextFile = new File([blob], file.name, { type: mime }) as RenamedFile;
+                          nextFile.isRenamedByUser = (file as RenamedFile).isRenamedByUser;
+                          resolve(nextFile);
+                        } else {
+                          resolve(file);
+                        }
+                      },
+                      mime,
+                      0.92,
+                    );
+                  } else {
+                    URL.revokeObjectURL(url);
+                    resolve(file);
+                  }
+                };
+                img.onerror = () => {
+                  URL.revokeObjectURL(url);
+                  resolve(file);
+                };
+                img.src = url;
+              }),
+          ),
+        );
+      }
+
+      const result = await operations[tool.operation](processedTarget, {
         onProgress: (fraction) => setProgress(Math.max(0.05, Math.min(1, fraction))),
         onStage: (text) => setStage(text),
         options: optionValues,
@@ -717,6 +766,48 @@ export function ToolWorkspace({
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 {message}
               </p>
+            )}
+
+            {imageMode && (
+              <div className="rounded-2xl border border-border/70 bg-card/70 p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Sun className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span className="text-xs font-semibold text-forest">
+                      Exposure / Brightness
+                    </span>
+                    <span className="rounded-md bg-mint px-2 py-0.5 text-xs font-bold text-forest">
+                      {exposureBoost > 0 ? `+${exposureBoost}%` : `${exposureBoost}%`}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {[0, 15, 30, 45].map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => setExposureBoost(preset)}
+                        className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                          exposureBoost === preset
+                            ? "bg-primary text-white"
+                            : "border border-border/80 bg-white text-forest hover:bg-mint"
+                        }`}
+                      >
+                        {preset === 0 ? "Original" : `+${preset}%`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min={-20}
+                  max={60}
+                  step={5}
+                  value={exposureBoost}
+                  onChange={(e) => setExposureBoost(Number(e.target.value))}
+                  aria-label="Image exposure brightness"
+                  className="mt-2.5 h-2 w-full cursor-pointer appearance-none rounded-lg bg-mint accent-primary"
+                />
+              </div>
             )}
 
             {tool.slug !== "watermark-pdf" && (
