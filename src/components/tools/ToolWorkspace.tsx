@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   Download,
+  Droplets,
   Eye,
   Loader2,
   Pencil,
@@ -93,6 +94,9 @@ export function ToolWorkspace({
   const thumbUrls = useRef<string[]>([]);
   const [isEditingOutputName, setIsEditingOutputName] = useState(false);
   const [customOutputName, setCustomOutputName] = useState("");
+  const [watermarkEnabled, setWatermarkEnabled] = useState(false);
+  const [watermarkText, setWatermarkText] = useState("CONFIDENTIAL");
+  const [watermarkPosition, setWatermarkPosition] = useState("center");
 
   useEffect(() => {
     setIsEditingOutputName(false);
@@ -272,7 +276,27 @@ export function ToolWorkspace({
         return output;
       });
 
-      setOutputs(smartResult);
+      let finalResult = smartResult;
+      if (watermarkEnabled && watermarkText.trim() && tool.slug !== "watermark-pdf") {
+        setStage("Applying watermark...");
+        finalResult = await Promise.all(
+          smartResult.map(async (out) => {
+            if (!out.name.toLowerCase().endsWith(".pdf")) return out;
+            const pdfFile = new File([out.blob], out.name, { type: "application/pdf" });
+            const [watermarked] = await operations.watermarkPdf([pdfFile], {
+              options: {
+                text: watermarkText.trim(),
+                position: watermarkPosition,
+                opacity: "0.22",
+                size: "auto",
+              },
+            });
+            return watermarked ? { ...watermarked, name: out.name } : out;
+          }),
+        );
+      }
+
+      setOutputs(finalResult);
       const generatedUrls = smartResult.map((output) => URL.createObjectURL(output.blob));
       setUrls(generatedUrls);
       setStatus("success");
@@ -693,6 +717,63 @@ export function ToolWorkspace({
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 {message}
               </p>
+            )}
+
+            {tool.slug !== "watermark-pdf" && (
+              <div className="rounded-2xl border border-border/70 bg-card/70 p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setWatermarkEnabled((v) => !v)}
+                    className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                      watermarkEnabled
+                        ? "border-primary bg-mint text-forest"
+                        : "border-border/80 bg-card text-foreground hover:bg-mint/60 hover:text-forest"
+                    }`}
+                  >
+                    <Droplets className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                    {watermarkEnabled ? "Watermark enabled" : "Add watermark (optional)"}
+                  </button>
+                  {watermarkEnabled && (
+                    <span className="text-xs text-muted-foreground">
+                      Applied to all generated PDF pages
+                    </span>
+                  )}
+                </div>
+
+                {watermarkEnabled && (
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-forest">
+                        Watermark text
+                      </label>
+                      <input
+                        type="text"
+                        value={watermarkText}
+                        onChange={(e) => setWatermarkText(e.target.value)}
+                        placeholder="CONFIDENTIAL"
+                        className="w-full rounded-xl border border-border/80 bg-white px-3 py-2 text-sm text-forest outline-none focus:border-primary"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-forest">
+                        Position
+                      </label>
+                      <select
+                        value={watermarkPosition}
+                        onChange={(e) => setWatermarkPosition(e.target.value)}
+                        className="w-full rounded-xl border border-border/80 bg-white px-3 py-2 text-sm text-forest outline-none focus:border-primary"
+                      >
+                        <option value="center">Centre (diagonal)</option>
+                        <option value="top-left">Top left</option>
+                        <option value="top-right">Top right</option>
+                        <option value="bottom-left">Bottom left</option>
+                        <option value="bottom-right">Bottom right</option>
+                      </select>
+                    </div>
+                  </div>
+                )}
+              </div>
             )}
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-t border-border/70 pt-4">
