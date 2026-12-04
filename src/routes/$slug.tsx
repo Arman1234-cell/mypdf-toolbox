@@ -388,7 +388,7 @@ function ToolPage() {
           hasUploadedFile ? "mt-0" : "mt-8"
         }`}
       >
-        <ToolWorkspace tool={tool} onHasFilesChange={setHasUploadedFile} />
+        <ToolWorkspace key={tool.slug} tool={tool} onHasFilesChange={setHasUploadedFile} />
 
         {/* Privacy Banner */}
         <aside
