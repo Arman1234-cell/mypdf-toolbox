@@ -350,7 +350,7 @@ export function ToolWorkspace({
     <section
       id="workspace-section"
       aria-labelledby="workspace"
-      className={`relative overflow-hidden w-full rounded-3xl bg-white border border-[#D8EDD9] shadow-sm transition-all duration-300 ${
+      className={`relative overflow-hidden w-full rounded-3xl bg-gradient-to-b from-[#FAFDF9] to-[#F2F9F2] border border-[#D8EDD9] shadow-sm transition-all duration-300 ${
         hasFiles && tool.slug === "rotate-pdf" ? "p-4 sm:p-6 lg:p-7" : "p-5 sm:p-7"
       }`}
     >

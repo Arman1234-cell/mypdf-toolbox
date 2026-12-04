@@ -107,7 +107,7 @@ export function Header() {
                       isWide ? "w-[520px]" : "w-[320px]"
                     }`}
                   >
-                    <div className="overflow-hidden rounded-2xl border border-[#D8EDD9] bg-white p-4 shadow-xl shadow-[#14532D]/[0.08] ring-1 ring-black/[0.03]">
+                    <div className="overflow-hidden rounded-2xl border border-[#D8EDD9] bg-gradient-to-b from-[#F8FCF8] to-[#EFF7EF] p-4 shadow-xl shadow-[#14532D]/[0.08] ring-1 ring-black/[0.03]">
                       <div className="space-y-4">
                         {sections.map((section) => (
                           <div key={section.title}>
