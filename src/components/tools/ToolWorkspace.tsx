@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
+  Check,
   CheckCircle2,
   Clock,
   Download,
   Eye,
   Loader2,
+  Pencil,
   RefreshCw,
   ShieldCheck,
   SlidersHorizontal,
@@ -89,6 +91,13 @@ export function ToolWorkspace({
     return defaults;
   });
   const thumbUrls = useRef<string[]>([]);
+  const [isEditingOutputName, setIsEditingOutputName] = useState(false);
+  const [customOutputName, setCustomOutputName] = useState("");
+
+  useEffect(() => {
+    setIsEditingOutputName(false);
+    setCustomOutputName("");
+  }, [outputs]);
 
   useEffect(() => () => urls.forEach((url) => URL.revokeObjectURL(url)), [urls]);
   useEffect(
@@ -783,9 +792,61 @@ export function ToolWorkspace({
                     {tool.slug === "rotate-pdf" ? "Your rotated PDF is ready!" : "Your file is ready!"}
                   </p>
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                    <span className="truncate max-w-[200px] font-medium text-forest/90" title={outputs[0]?.name}>
-                      {outputs[0]?.name}
-                    </span>
+                    {isEditingOutputName && outputs[0] ? (
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          setIsEditingOutputName(false);
+                        }}
+                        className="inline-flex items-center gap-1.5"
+                      >
+                        <input
+                          type="text"
+                          autoFocus
+                          value={customOutputName}
+                          onChange={(e) => setCustomOutputName(e.target.value)}
+                          onBlur={() => setIsEditingOutputName(false)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Escape") {
+                              setCustomOutputName("");
+                              setIsEditingOutputName(false);
+                            }
+                          }}
+                          aria-label="Rename output file"
+                          className="h-7 w-48 rounded-lg border border-primary/40 bg-white px-2 text-xs font-medium text-forest outline-none focus:border-primary"
+                        />
+                        <button
+                          type="submit"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-white hover:bg-primary-dark"
+                          title="Save filename"
+                        >
+                          <Check className="h-3.5 w-3.5" />
+                        </button>
+                      </form>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span
+                          className="truncate max-w-[200px] font-medium text-forest/90"
+                          title={customOutputName.trim() || outputs[0]?.name}
+                        >
+                          {customOutputName.trim() || outputs[0]?.name}
+                        </span>
+                        {outputs[0] && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCustomOutputName(customOutputName.trim() || (outputs[0]?.name ?? ""));
+                              setIsEditingOutputName(true);
+                            }}
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-md text-forest/60 transition-colors hover:bg-mint hover:text-forest"
+                            title="Rename output file"
+                            aria-label="Rename output file"
+                          >
+                            <Pencil className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                      </span>
+                    )}
                     <span className="opacity-60">·</span>
                     <span>{formatBytes(totalOutputSize)}</span>
                     <span className="inline-flex items-center rounded-md bg-secondary px-2 py-0.5 font-bold text-primary">
@@ -826,18 +887,24 @@ export function ToolWorkspace({
                   <span>Rearrange</span>
                 </button>
 
-                {outputs.map((output, index) => (
+                {outputs.map((output, index) => {
+                  const downloadName =
+                    index === 0 && customOutputName.trim()
+                      ? customOutputName.trim()
+                      : output.name;
+                  return (
                   <a
                     key={output.name}
                     href={urls[index]}
-                    download={output.name}
+                    download={downloadName}
                     onClick={() => track("download_clicked", { tool: tool.slug })}
                     className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary-dark hover:shadow-soft active:scale-[0.98]"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     Download
                   </a>
-                ))}
+                  );
+                })}
                 <button
                   type="button"
                   onClick={reset}
