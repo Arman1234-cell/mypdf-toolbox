@@ -418,15 +418,13 @@ export function ImageGrid({
               disabled={disabled}
               onClick={() => {
                 items.forEach((item, idx) => {
-                  const dotIdx = item.file.name.lastIndexOf(".");
-                  const ext = dotIdx > 0 ? item.file.name.slice(dotIdx) : "";
-                  onRename(item.id, `Page ${idx + 1}${ext}`);
+                  onRename(item.id, `Page ${idx + 1}`);
                 });
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-xs transition-colors hover:bg-mint hover:text-forest disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-primary/25 bg-mint/70 px-3 py-1.5 text-xs font-semibold text-forest shadow-xs transition-colors hover:bg-mint disabled:opacity-50"
               title="Rename all pages sequentially (Page 1, Page 2, ...)"
             >
-              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+              <Pencil className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               Sequential names
             </button>
           )}
