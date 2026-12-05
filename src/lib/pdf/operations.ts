@@ -1051,6 +1051,7 @@ export const heicToPdf: Operation = async (files, context) => {
 
   for (let i = 0; i < files.length; i += 1) {
     const file = files[i];
+    if (!file) continue;
     context.onProgress?.((i / files.length) * 0.5);
     const result = await heic2any({
       blob: file,
@@ -1058,6 +1059,7 @@ export const heicToPdf: Operation = async (files, context) => {
       quality: 0.92,
     });
     const blob = Array.isArray(result) ? result[0] : result;
+    if (!blob) continue;
     const jpgName = `${safeName(file.name)}.jpg`;
     convertedFiles.push(new File([blob], jpgName, { type: "image/jpeg" }));
   }

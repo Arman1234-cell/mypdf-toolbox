@@ -278,7 +278,9 @@ export function ToolWorkspace({
                         URL.revokeObjectURL(url);
                         if (blob) {
                           const nextFile = new File([blob], file.name, { type: mime }) as RenamedFile;
-                          nextFile.isRenamedByUser = (file as RenamedFile).isRenamedByUser;
+                          if ((file as RenamedFile).isRenamedByUser) {
+                            nextFile.isRenamedByUser = true;
+                          }
                           resolve(nextFile);
                         } else {
                           resolve(file);
