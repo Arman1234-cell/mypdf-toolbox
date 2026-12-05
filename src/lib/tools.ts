@@ -988,13 +988,14 @@ export const tools: ToolDefinition[] = [
     metaDescription:
       "Convert Apple iPhone HEIC and HEIF photos into PDF documents online for free. Combine multiple iPhone photos into one shareable file.",
     category: "Images to PDF",
-    status: "soon",
+    status: "live",
+    operation: "heicToPdf",
     accept: ".heic,.heif",
     acceptLabel: "HEIC and HEIF photos",
     multiple: true,
     ctaLabel: "Select HEIC photos",
     actionLabel: "Convert to PDF",
-    outputHint: "",
+    outputHint: "One PDF page per HEIC photo, in the order you arrange them.",
     steps: [
       "Select your iPhone HEIC photos.",
       "Arrange page order and orientation.",

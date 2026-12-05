@@ -1044,8 +1044,33 @@ export const ocrPdf: Operation = async (files, { onProgress, onStage, options })
   ];
 };
 
+export const heicToPdf: Operation = async (files, context) => {
+  context.onStage?.("Decoding HEIC photos...");
+  const heic2any = (await import("heic2any")).default;
+  const convertedFiles: File[] = [];
+
+  for (let i = 0; i < files.length; i += 1) {
+    const file = files[i];
+    context.onProgress?.((i / files.length) * 0.5);
+    const result = await heic2any({
+      blob: file,
+      toType: "image/jpeg",
+      quality: 0.92,
+    });
+    const blob = Array.isArray(result) ? result[0] : result;
+    const jpgName = `${safeName(file.name)}.jpg`;
+    convertedFiles.push(new File([blob], jpgName, { type: "image/jpeg" }));
+  }
+
+  return imagesToPdf(convertedFiles, {
+    ...context,
+    onProgress: (fraction) => context.onProgress?.(0.5 + fraction * 0.5),
+  });
+};
+
 export const operations = {
   imagesToPdf,
+  heicToPdf,
   mergePdf,
   splitPdf,
   compressPdf,
