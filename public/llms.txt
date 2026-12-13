@@ -1,0 +1,26 @@
+# MyPDF4U
+
+> Free, 100% private, browser-based PDF tools. All file conversions, compression, merging, splitting, and editing run locally in your browser — files are never uploaded to any server.
+
+## Core PDF Tools
+- [JPG to PDF](https://www.mypdf4u.com/jpg-to-pdf): Convert JPG and JPEG photos into a single PDF without losing quality.
+- [PNG to PDF](https://www.mypdf4u.com/png-to-pdf): Combine PNG screenshots and graphics into a PDF.
+- [Image to PDF](https://www.mypdf4u.com/image-to-pdf): Convert JPG, JPEG, and PNG images into one organized PDF.
+- [HEIC to PDF](https://www.mypdf4u.com/heic-to-pdf): Convert Apple iPhone HEIC/HEIF photos into universal PDF documents.
+- [PDF to JPG](https://www.mypdf4u.com/pdf-to-jpg): Render PDF pages as crisp JPG images.
+- [PDF to PNG](https://www.mypdf4u.com/pdf-to-png): Convert PDF pages into lossless PNG images.
+- [Word to PDF](https://www.mypdf4u.com/word-to-pdf): Convert DOC and DOCX files into PDFs.
+- [PDF to Word](https://www.mypdf4u.com/pdf-to-word): Convert PDF files into editable Word documents.
+- [Compress PDF](https://www.mypdf4u.com/compress-pdf): Reduce PDF file size while keeping text and images sharp.
+- [Merge PDF](https://www.mypdf4u.com/merge-pdf): Combine multiple PDFs into one file.
+- [Split PDF](https://www.mypdf4u.com/split-pdf): Extract specific pages or split a PDF into separate files.
+- [Organize PDF](https://www.mypdf4u.com/organize-pdf): Reorder, rotate, and delete PDF pages.
+- [Rotate PDF](https://www.mypdf4u.com/rotate-pdf): Permanently rotate sideways or upside-down PDF pages.
+- [Watermark PDF](https://www.mypdf4u.com/watermark-pdf): Add custom text watermarks to every page of a PDF.
+- [Protect PDF](https://www.mypdf4u.com/protect-pdf): Add password protection to a PDF.
+- [Unlock PDF](https://www.mypdf4u.com/unlock-pdf): Remove password protection from an authorized PDF.
+- [OCR PDF](https://www.mypdf4u.com/ocr-pdf): Make scanned PDFs searchable and selectable.
+
+## Guides & Blog
+- [PDF Guides & Blog](https://www.mypdf4u.com/blog): Step-by-step tutorials for converting, compressing, merging, and organizing PDFs on iPhone, Android, Windows, and Mac.
+- [All PDF Tools](https://www.mypdf4u.com/tools): Browse all 17 free browser-based PDF tools.
