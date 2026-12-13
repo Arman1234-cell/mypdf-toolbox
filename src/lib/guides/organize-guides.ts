@@ -27,16 +27,16 @@ export const organizeGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using Split PDF.",
-      "When you want to convert or manage your digital files without losing quality, just use our [Split PDF](/split-pdf) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using Split PDF, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your extracting specific chapters, receipts, or single pages from a large PDF into clean, high-quality files on iPhone, Android, or Computer using Split PDF.",
+      "When you want to process your files without losing quality, use our [Split PDF](/split-pdf) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using Split PDF, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "split-pdf",
         "toolName": "Split PDF",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Split PDF for extracting specific chapters, receipts, or single pages from a large PDF — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -44,7 +44,7 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Select only the page range you need so you don't have to share the entire document."
       },
       {
         "type": "h2",
@@ -54,8 +54,8 @@ export const organizeGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [Split PDF](/split-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Select only the page range you need so you don't have to share the entire document.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -64,23 +64,11 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use Split PDF on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [Split PDF](/split-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does Split PDF reduce quality?"
+        "text": "Can I extract just one page from a PDF?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "Yes, enter the single page number or range and download only that section."
       },
       {
         "type": "h3",
@@ -141,16 +129,16 @@ export const organizeGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using Rotate PDF.",
-      "When you want to convert or manage your digital files without losing quality, just use our [Rotate PDF](/rotate-pdf) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using Rotate PDF, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your fixing sideways or upside-down scanned pages and mobile camera PDFs into clean, high-quality files on iPhone, Android, or Computer using Rotate PDF.",
+      "When you want to process your files without losing quality, use our [Rotate PDF](/rotate-pdf) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using Rotate PDF, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "rotate-pdf",
         "toolName": "Rotate PDF",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Rotate PDF for fixing sideways or upside-down scanned pages and mobile camera PDFs — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -158,7 +146,7 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Rotate by 90°, 180°, or 270° and save permanently so it opens upright in every viewer."
       },
       {
         "type": "h2",
@@ -168,8 +156,8 @@ export const organizeGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [Rotate PDF](/rotate-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Rotate by 90°, 180°, or 270° and save permanently so it opens upright in every viewer.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -178,23 +166,11 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use Rotate PDF on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [Rotate PDF](/rotate-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does Rotate PDF reduce quality?"
+        "text": "Does the rotation stay saved after downloading?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "Yes, the page orientation is permanently written into the PDF."
       },
       {
         "type": "h3",
@@ -260,16 +236,16 @@ export const organizeGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using Rotate PDF.",
-      "When you want to convert or manage your digital files without losing quality, just use our [Rotate PDF](/rotate-pdf) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using Rotate PDF, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your fixing sideways or upside-down scanned pages and mobile camera PDFs into clean, high-quality files on iPhone, Android, or Computer using Rotate PDF.",
+      "When you want to process your files without losing quality, use our [Rotate PDF](/rotate-pdf) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using Rotate PDF, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "rotate-pdf",
         "toolName": "Rotate PDF",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Rotate PDF for fixing sideways or upside-down scanned pages and mobile camera PDFs — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -277,7 +253,7 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Rotate by 90°, 180°, or 270° and save permanently so it opens upright in every viewer."
       },
       {
         "type": "h2",
@@ -287,8 +263,8 @@ export const organizeGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [Rotate PDF](/rotate-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Rotate by 90°, 180°, or 270° and save permanently so it opens upright in every viewer.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -297,23 +273,11 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use Rotate PDF on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [Rotate PDF](/rotate-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does Rotate PDF reduce quality?"
+        "text": "Does the rotation stay saved after downloading?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "Yes, the page orientation is permanently written into the PDF."
       },
       {
         "type": "h3",
@@ -391,16 +355,16 @@ export const organizeGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using Organize PDF.",
-      "When you want to convert or manage your digital files without losing quality, just use our [Organize PDF](/organize-pdf) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using Organize PDF, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your rearranging mixed-up scans, removing blank pages, and fixing page orientation into clean, high-quality files on iPhone, Android, or Computer using Organize PDF.",
+      "When you want to process your files without losing quality, use our [Organize PDF](/organize-pdf) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using Organize PDF, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "organize-pdf",
         "toolName": "Organize PDF",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Organize PDF for rearranging mixed-up scans, removing blank pages, and fixing page orientation — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -408,7 +372,7 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Use drag-and-drop or sequential sorting to clean up multi-page reports in seconds."
       },
       {
         "type": "h2",
@@ -418,8 +382,8 @@ export const organizeGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [Organize PDF](/organize-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Use drag-and-drop or sequential sorting to clean up multi-page reports in seconds.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -428,23 +392,11 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use Organize PDF on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [Organize PDF](/organize-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does Organize PDF reduce quality?"
+        "text": "Can I delete unwanted pages while organizing?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "Yes, remove any blank or duplicate pages before saving your final PDF."
       },
       {
         "type": "h3",
@@ -510,16 +462,16 @@ export const organizeGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using Watermark PDF.",
-      "When you want to convert or manage your digital files without losing quality, just use our [Watermark PDF](/watermark-pdf) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using Watermark PDF, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your marking drafts, confidential proposals, or branded handouts before sharing into clean, high-quality files on iPhone, Android, or Computer using Watermark PDF.",
+      "When you want to process your files without losing quality, use our [Watermark PDF](/watermark-pdf) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using Watermark PDF, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "watermark-pdf",
         "toolName": "Watermark PDF",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Watermark PDF for marking drafts, confidential proposals, or branded handouts before sharing — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -527,7 +479,7 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Pick diagonal centre placement for full-page protection or a corner position for subtle branding."
       },
       {
         "type": "h2",
@@ -537,8 +489,8 @@ export const organizeGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [Watermark PDF](/watermark-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Pick diagonal centre placement for full-page protection or a corner position for subtle branding.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -547,23 +499,11 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use Watermark PDF on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [Watermark PDF](/watermark-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does Watermark PDF reduce quality?"
+        "text": "Can I choose where the watermark appears?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "Yes, choose Centre (diagonal), Top left, Top right, Bottom left, or Bottom right."
       },
       {
         "type": "h3",
@@ -629,16 +569,16 @@ export const organizeGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using Unlock PDF.",
-      "When you want to convert or manage your digital files without losing quality, just use our [Unlock PDF](/unlock-pdf) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using Unlock PDF, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your removing repetitive password prompts from PDFs you already own into clean, high-quality files on iPhone, Android, or Computer using Unlock PDF.",
+      "When you want to process your files without losing quality, use our [Unlock PDF](/unlock-pdf) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using Unlock PDF, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "unlock-pdf",
         "toolName": "Unlock PDF",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Unlock PDF for removing repetitive password prompts from PDFs you already own — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -646,7 +586,7 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Enter your current password once to save an unlocked copy for easy printing and sharing."
       },
       {
         "type": "h2",
@@ -656,8 +596,8 @@ export const organizeGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [Unlock PDF](/unlock-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Enter your current password once to save an unlocked copy for easy printing and sharing.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -666,23 +606,11 @@ export const organizeGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use Unlock PDF on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [Unlock PDF](/unlock-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does Unlock PDF reduce quality?"
+        "text": "Can I unlock a PDF without knowing the password?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "No, you must enter the authorized password to remove protection."
       },
       {
         "type": "h3",

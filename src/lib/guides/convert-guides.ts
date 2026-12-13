@@ -27,16 +27,16 @@ export const convertGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using PDF to JPG.",
-      "When you want to convert or manage your digital files without losing quality, just use our [PDF to JPG](/pdf-to-jpg) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using PDF to JPG, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your presentations, social media posts, or quick image previews into clean, high-quality files on iPhone, Android, or Computer using PDF to JPG.",
+      "When you want to process your files without losing quality, use our [PDF to JPG](/pdf-to-jpg) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using PDF to JPG, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "pdf-to-jpg",
         "toolName": "PDF to JPG Converter",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use PDF to JPG for presentations, social media posts, or quick image previews — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -44,7 +44,7 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Choose 'Screen' quality for fast sharing, 'High' for everyday documents, or 'Print' for sharp zooming."
       },
       {
         "type": "h2",
@@ -54,8 +54,8 @@ export const convertGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [PDF to JPG](/pdf-to-jpg) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Choose 'Screen' quality for fast sharing, 'High' for everyday documents, or 'Print' for sharp zooming.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -64,23 +64,11 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use PDF to JPG on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [PDF to JPG](/pdf-to-jpg) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does PDF to JPG reduce quality?"
+        "text": "Can I convert a multi-page PDF to JPG?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "Yes. Single-page PDFs download as one JPG, and multi-page PDFs download neatly as a ZIP of JPGs."
       },
       {
         "type": "h3",
@@ -141,16 +129,16 @@ export const convertGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using PDF to PNG.",
-      "When you want to convert or manage your digital files without losing quality, just use our [PDF to PNG](/pdf-to-png) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using PDF to PNG, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your crisp UI screenshots, diagrams, and graphics where sharp edges matter into clean, high-quality files on iPhone, Android, or Computer using PDF to PNG.",
+      "When you want to process your files without losing quality, use our [PDF to PNG](/pdf-to-png) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using PDF to PNG, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "pdf-to-png",
         "toolName": "PDF to PNG Converter",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use PDF to PNG for crisp UI screenshots, diagrams, and graphics where sharp edges matter — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -158,7 +146,7 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. PNG is lossless, making it ideal for text-heavy pages, charts, and line drawings."
       },
       {
         "type": "h2",
@@ -168,8 +156,8 @@ export const convertGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [PDF to PNG](/pdf-to-png) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. PNG is lossless, making it ideal for text-heavy pages, charts, and line drawings.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -178,23 +166,11 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use PDF to PNG on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [PDF to PNG](/pdf-to-png) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does PDF to PNG reduce quality?"
+        "text": "Why choose PNG over JPG for PDF pages?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "PNG preserves sharp text and diagram edges without JPEG compression artifacts."
       },
       {
         "type": "h3",
@@ -251,16 +227,16 @@ export const convertGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using Image to PDF.",
-      "When you want to convert or manage your digital files without losing quality, just use our [Image to PDF](/image-to-pdf) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using Image to PDF, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your receipts, photos, bills, and everyday documents into clean, high-quality files on iPhone, Android, or Computer using Image to PDF.",
+      "When you want to process your files without losing quality, use our [Image to PDF](/image-to-pdf) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using Image to PDF, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "image-to-pdf",
         "toolName": "Image to PDF Converter",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Image to PDF for receipts, photos, bills, and everyday documents — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -268,7 +244,7 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Arrange your pages and rename the final output file before downloading."
       },
       {
         "type": "h2",
@@ -278,8 +254,8 @@ export const convertGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [Image to PDF](/image-to-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Arrange your pages and rename the final output file before downloading.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -288,23 +264,11 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use Image to PDF on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [Image to PDF](/image-to-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does Image to PDF reduce quality?"
+        "text": "Is Image to PDF fast to use?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "Yes, it processes files in seconds directly in your browser."
       },
       {
         "type": "h3",
@@ -369,16 +333,16 @@ export const convertGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using PDF to Word.",
-      "When you want to convert or manage your digital files without losing quality, just use our [PDF to Word](/pdf-to-word) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using PDF to Word, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your editing resumes, letters, and reports without retyping everything from scratch into clean, high-quality files on iPhone, Android, or Computer using PDF to Word.",
+      "When you want to process your files without losing quality, use our [PDF to Word](/pdf-to-word) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using PDF to Word, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "pdf-to-word",
         "toolName": "PDF to Word Converter",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use PDF to Word for editing resumes, letters, and reports without retyping everything from scratch — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -386,7 +350,7 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Works best on text-based PDFs; for scanned pages, run OCR PDF first."
       },
       {
         "type": "h2",
@@ -396,8 +360,8 @@ export const convertGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [PDF to Word](/pdf-to-word) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Works best on text-based PDFs; for scanned pages, run OCR PDF first.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -406,23 +370,11 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use PDF to Word on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [PDF to Word](/pdf-to-word) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does PDF to Word reduce quality?"
+        "text": "Can I edit the downloaded Word file?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "Yes, it opens directly in Microsoft Word, Google Docs, and LibreOffice."
       },
       {
         "type": "h3",
@@ -483,16 +435,16 @@ export const convertGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using Word to PDF.",
-      "When you want to convert or manage your digital files without losing quality, just use our [Word to PDF](/word-to-pdf) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using Word to PDF, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your sending resumes, assignments, and official forms that must look identical everywhere into clean, high-quality files on iPhone, Android, or Computer using Word to PDF.",
+      "When you want to process your files without losing quality, use our [Word to PDF](/word-to-pdf) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using Word to PDF, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "word-to-pdf",
         "toolName": "Word to PDF Converter",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Word to PDF for sending resumes, assignments, and official forms that must look identical everywhere — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -500,7 +452,7 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Converting DOCX to PDF locks your fonts, margins, and layout across all devices."
       },
       {
         "type": "h2",
@@ -510,8 +462,8 @@ export const convertGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [Word to PDF](/word-to-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Converting DOCX to PDF locks your fonts, margins, and layout across all devices.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -520,23 +472,11 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use Word to PDF on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [Word to PDF](/word-to-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does Word to PDF reduce quality?"
+        "text": "Will my Word formatting stay intact?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "Yes, your document layout is preserved in a standard PDF."
       },
       {
         "type": "h3",
@@ -601,16 +541,16 @@ export const convertGuides: Article[] = [
       ...heroDims,
     },
     intro: [
-      "Turn all types of documents like receipts, photos, and bills into high-quality PDFs on iPhone, Android, or Computer using OCR PDF.",
-      "When you want to convert or manage your digital files without losing quality, just use our [OCR PDF](/ocr-pdf) tool and get your PDF in seconds, free of cost, on any device (iPhone, Android, Mac, Windows, or Linux) with zero compression loss.",
-      "This guide covers all steps for using OCR PDF, including advanced features: after uploading, you can preview files, change individual page names, drag to reorder or reverse the order, rotate individual pages, and automatically add sequential page numbers."
+      "Turn your making scanned books, receipts, and image-only PDFs searchable and selectable into clean, high-quality files on iPhone, Android, or Computer using OCR PDF.",
+      "When you want to process your files without losing quality, use our [OCR PDF](/ocr-pdf) tool and get your result in seconds, free of cost, on Windows, Mac, Linux, iPhone, or Android.",
+      "This guide covers all steps for using OCR PDF, including previewing, renaming, reordering, rotating, and downloading with zero sign-up."
     ],
     blocks: [
       {
         "type": "cta",
         "toolSlug": "ocr-pdf",
         "toolName": "OCR PDF",
-        "text": "Add your files, set individual page numbers, delete specific pages if needed, apply automatic sequential page numbers, and sort 1–9 or 9–1 — 200% free, no sign-ups, and no watermarks."
+        "text": "Use OCR PDF for making scanned books, receipts, and image-only PDFs searchable and selectable — 200% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -618,7 +558,7 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "p",
-        "text": "Process single or multiple files in seconds — just drag or upload your files and click Convert. That's it."
+        "text": "Process single or multiple files in seconds — just drag or upload your files and click the action button. Select the matching document language for the most accurate text recognition."
       },
       {
         "type": "h2",
@@ -628,8 +568,8 @@ export const convertGuides: Article[] = [
         "type": "steps",
         "items": [
           "Drag or upload your files into the [OCR PDF](/ocr-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
+          "Arrange the sequence by drag and drop, change individual page names, delete specific pages, or sort 1–9 / 9–1. Select the matching document language for the most accurate text recognition.",
+          "Rename the final PDF output file if needed, then download your file on any device — supported by all platforms."
         ]
       },
       {
@@ -638,23 +578,11 @@ export const convertGuides: Article[] = [
       },
       {
         "type": "h3",
-        "text": "How do I use OCR PDF on iPhone or Android?"
-      },
-      {
-        "type": "steps",
-        "items": [
-          "Drag or upload your files into the [OCR PDF](/ocr-pdf) box.",
-          "Arrange the sequence by drag and drop, change individual page numbers or file names, delete specific pages, apply automatic sequential page numbers, or sort from low to high (1–9) or high to low (9–1).",
-          "Rename the final PDF output file if needed, then click Convert to download your file on any device — supported by all platforms."
-        ]
-      },
-      {
-        "type": "h3",
-        "text": "Does OCR PDF reduce quality?"
+        "text": "Can I copy text from the PDF after OCR?"
       },
       {
         "type": "p",
-        "text": "No, it does not reduce any quality."
+        "text": "Yes, OCR adds a searchable text layer so you can search and copy text."
       },
       {
         "type": "h3",
