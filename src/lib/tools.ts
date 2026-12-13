@@ -61,7 +61,7 @@ export const tools: ToolDefinition[] = [
     cardDescription: "Turn images into a single PDF.",
     metaTitle: "JPG to PDF Converter Free — No Quality Loss | MyPDF4U",
     metaDescription:
-      "Convert JPG to PDF without losing any quality and with zero cost. Drag or upload photos from your device — all files are processed with high security and never uploaded anywhere.",
+      "Convert JPG to PDF free with zero quality loss. Drag or upload photos from your device — processed securely in your browser and never uploaded.",
     category: "Images to PDF",
     status: "live",
     popular: true,
@@ -435,7 +435,7 @@ export const tools: ToolDefinition[] = [
     cardDescription: "Combine PNG images into a PDF.",
     metaTitle: "PNG to PDF Converter Free — No Quality Loss | MyPDF4U",
     metaDescription:
-      "Convert PNG to PDF without losing any quality and with zero cost. Drag or upload photos from your device — all files are processed with high security and never uploaded anywhere.",
+      "Convert PNG to PDF free with zero quality loss. Drag or upload photos from your device — processed securely in your browser and never uploaded.",
     category: "Images to PDF",
     status: "live",
     popular: true,
@@ -496,7 +496,7 @@ export const tools: ToolDefinition[] = [
     cardDescription: "Any supported image into a PDF.",
     metaTitle: "Image to PDF Converter Free — No Quality Loss | MyPDF4U",
     metaDescription:
-      "Convert Image to PDF without losing any quality and with zero cost. Drag or upload photos from your device — all files are processed with high security and never uploaded anywhere.",
+      "Convert images to PDF free with zero quality loss. Drag or upload photos from your device — processed securely in your browser and never uploaded.",
     category: "Images to PDF",
     status: "live",
     popular: true,

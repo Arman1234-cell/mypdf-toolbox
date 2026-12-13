@@ -223,7 +223,7 @@ export const organizeGuides: Article[] = [
     title: "Rotate PDF and Save It That Way: How to Permanently Rotate & Save Online Free",
     metaTitle: "Rotate PDF and Save It That Way Permanently | Free & Online",
     description:
-      "Learn how to rotate PDF and save it that way permanently online for free. Fix sideways or upside-down scans in Chrome, Firefox, VS Code, and mobile without Adobe Acrobat.",
+      "Learn how to rotate a PDF and save it permanently online for free. Fix sideways or upside-down scans in Chrome, Edge, and mobile without Adobe Acrobat.",
     date: "2026-10-14",
     readTime: "6 min read",
     toolSlug: "rotate-pdf",
