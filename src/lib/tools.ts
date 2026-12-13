@@ -72,7 +72,7 @@ export const tools: ToolDefinition[] = [
     reorder: true,
     ctaLabel: "Select JPG photos",
     actionLabel: "Convert to PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "JPG and JPEG photos are converted locally in your browser — never uploaded anywhere.",
     steps: [
       "Select your photos and drag or upload them from your device.",
       "Use advanced features: preview photos, change individual photo names, drag to change or reverse the order, rotate individual photos, or automatically add sequential page numbers.",
@@ -132,7 +132,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Convert to JPG",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Each PDF page is rendered to JPG locally in your browser — never uploaded anywhere.",
     options: [
       {
         key: "scale",
@@ -201,7 +201,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Compress PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Your PDF is compressed locally in your browser with high security — never uploaded anywhere.",
     options: [
       {
         key: "level",
@@ -266,7 +266,7 @@ export const tools: ToolDefinition[] = [
     reorder: true,
     ctaLabel: "Select PDF files",
     actionLabel: "Merge PDFs",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Your PDFs are combined locally in your browser — never uploaded anywhere.",
     steps: [
       "Select your PDF files and drag or upload them from your device.",
       "Drag to change or reverse the order, or rename the final output file.",
@@ -318,7 +318,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Split PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Your PDF pages are split locally in your browser — never uploaded anywhere.",
     options: [
       {
         key: "ranges",
@@ -380,7 +380,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Convert to PNG",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Each PDF page is rendered to lossless PNG locally in your browser — never uploaded anywhere.",
     options: [
       {
         key: "scale",
@@ -446,7 +446,7 @@ export const tools: ToolDefinition[] = [
     reorder: true,
     ctaLabel: "Select PNG photos",
     actionLabel: "Convert to PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "PNG images are converted to PDF locally in your browser — never uploaded anywhere.",
     steps: [
       "Select your photos and drag or upload them from your device.",
       "Use advanced features: preview photos, change individual photo names, drag to change or reverse the order, rotate individual photos, or automatically add sequential page numbers.",
@@ -507,7 +507,7 @@ export const tools: ToolDefinition[] = [
     reorder: true,
     ctaLabel: "Select Image photos",
     actionLabel: "Convert to PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Your images are converted to PDF locally in your browser — never uploaded anywhere.",
     steps: [
       "Select your photos and drag or upload them from your device.",
       "Use advanced features: preview photos, change individual photo names, drag to change or reverse the order, rotate individual photos, or automatically add sequential page numbers.",
@@ -566,7 +566,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Rotate PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Page rotations are saved permanently in your browser — never uploaded anywhere.",
     steps: [
       "Select your PDF file and drag or upload it from your device.",
       "Choose the rotation angle (90°, 180°, or 270°) for your pages.",
@@ -617,7 +617,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Rebuild PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Page order and edits are saved locally in your browser — never uploaded anywhere.",
     options: [
       {
         key: "order",
@@ -690,7 +690,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Add watermark",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Watermarks are stamped locally in your browser — never uploaded anywhere.",
     options: [
       {
         key: "text",
@@ -788,7 +788,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Convert to Word",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Your PDF is converted to Word locally in your browser — never uploaded anywhere.",
     steps: [
       "Select your PDF file and drag or upload it from your device.",
       "Your PDF text and layout are prepared for Word editing.",
@@ -840,7 +840,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select Word file",
     actionLabel: "Convert to PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Your Word document is converted to PDF locally in your browser — never uploaded anywhere.",
     steps: [
       "Select your Word file and drag or upload it from your device.",
       "Preview your document before converting.",
@@ -891,7 +891,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Protect PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Password encryption runs locally in your browser — never uploaded anywhere.",
     options: [
       {
         key: "password",
@@ -952,7 +952,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Unlock PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Your PDF is unlocked locally in your browser — never uploaded anywhere.",
     options: [
       {
         key: "password",
@@ -1013,7 +1013,7 @@ export const tools: ToolDefinition[] = [
     multiple: true,
     ctaLabel: "Select HEIC photos",
     actionLabel: "Convert to PDF",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Apple HEIC/HEIF photos are converted locally in your browser — never uploaded anywhere.",
     steps: [
       "Select your iPhone HEIC photos and drag or upload them from your device.",
       "Arrange the order or rename your output file as needed.",
@@ -1064,7 +1064,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Run OCR",
-    outputHint: "All files are processed with high security and are never uploaded anywhere.",
+    outputHint: "Text recognition runs locally in your browser — never uploaded anywhere.",
     options: [
       {
         key: "language",
