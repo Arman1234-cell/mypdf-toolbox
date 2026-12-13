@@ -36,7 +36,7 @@ export const convertGuides: Article[] = [
         "type": "cta",
         "toolSlug": "pdf-to-jpg",
         "toolName": "PDF to JPG Converter",
-        "text": "Use PDF to JPG for presentations, social media posts, or quick image previews — 200% free, no sign-ups, and no watermarks."
+        "text": "Use PDF to JPG for presentations, social media posts, or quick image previews — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -138,7 +138,7 @@ export const convertGuides: Article[] = [
         "type": "cta",
         "toolSlug": "pdf-to-png",
         "toolName": "PDF to PNG Converter",
-        "text": "Use PDF to PNG for crisp UI screenshots, diagrams, and graphics where sharp edges matter — 200% free, no sign-ups, and no watermarks."
+        "text": "Use PDF to PNG for crisp UI screenshots, diagrams, and graphics where sharp edges matter — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -236,7 +236,7 @@ export const convertGuides: Article[] = [
         "type": "cta",
         "toolSlug": "image-to-pdf",
         "toolName": "Image to PDF Converter",
-        "text": "Use Image to PDF for receipts, photos, bills, and everyday documents — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Image to PDF for receipts, photos, bills, and everyday documents — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -342,7 +342,7 @@ export const convertGuides: Article[] = [
         "type": "cta",
         "toolSlug": "pdf-to-word",
         "toolName": "PDF to Word Converter",
-        "text": "Use PDF to Word for editing resumes, letters, and reports without retyping everything from scratch — 200% free, no sign-ups, and no watermarks."
+        "text": "Use PDF to Word for editing resumes, letters, and reports without retyping everything from scratch — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -444,7 +444,7 @@ export const convertGuides: Article[] = [
         "type": "cta",
         "toolSlug": "word-to-pdf",
         "toolName": "Word to PDF Converter",
-        "text": "Use Word to PDF for sending resumes, assignments, and official forms that must look identical everywhere — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Word to PDF for sending resumes, assignments, and official forms that must look identical everywhere — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -550,7 +550,7 @@ export const convertGuides: Article[] = [
         "type": "cta",
         "toolSlug": "ocr-pdf",
         "toolName": "OCR PDF",
-        "text": "Use OCR PDF for making scanned books, receipts, and image-only PDFs searchable and selectable — 200% free, no sign-ups, and no watermarks."
+        "text": "Use OCR PDF for making scanned books, receipts, and image-only PDFs searchable and selectable — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",

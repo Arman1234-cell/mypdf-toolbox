@@ -36,7 +36,7 @@ export const organizeGuides: Article[] = [
         "type": "cta",
         "toolSlug": "split-pdf",
         "toolName": "Split PDF",
-        "text": "Use Split PDF for extracting specific chapters, receipts, or single pages from a large PDF — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Split PDF for extracting specific chapters, receipts, or single pages from a large PDF — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -138,7 +138,7 @@ export const organizeGuides: Article[] = [
         "type": "cta",
         "toolSlug": "rotate-pdf",
         "toolName": "Rotate PDF",
-        "text": "Use Rotate PDF for fixing sideways or upside-down scanned pages and mobile camera PDFs — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Rotate PDF for fixing sideways or upside-down scanned pages and mobile camera PDFs — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -245,7 +245,7 @@ export const organizeGuides: Article[] = [
         "type": "cta",
         "toolSlug": "rotate-pdf",
         "toolName": "Rotate PDF",
-        "text": "Use Rotate PDF for fixing sideways or upside-down scanned pages and mobile camera PDFs — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Rotate PDF for fixing sideways or upside-down scanned pages and mobile camera PDFs — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -364,7 +364,7 @@ export const organizeGuides: Article[] = [
         "type": "cta",
         "toolSlug": "organize-pdf",
         "toolName": "Organize PDF",
-        "text": "Use Organize PDF for rearranging mixed-up scans, removing blank pages, and fixing page orientation — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Organize PDF for rearranging mixed-up scans, removing blank pages, and fixing page orientation — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -471,7 +471,7 @@ export const organizeGuides: Article[] = [
         "type": "cta",
         "toolSlug": "watermark-pdf",
         "toolName": "Watermark PDF",
-        "text": "Use Watermark PDF for marking drafts, confidential proposals, or branded handouts before sharing — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Watermark PDF for marking drafts, confidential proposals, or branded handouts before sharing — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",
@@ -578,7 +578,7 @@ export const organizeGuides: Article[] = [
         "type": "cta",
         "toolSlug": "unlock-pdf",
         "toolName": "Unlock PDF",
-        "text": "Use Unlock PDF for removing repetitive password prompts from PDFs you already own — 200% free, no sign-ups, and no watermarks."
+        "text": "Use Unlock PDF for removing repetitive password prompts from PDFs you already own — 100% free, no sign-ups, and no watermarks."
       },
       {
         "type": "h2",

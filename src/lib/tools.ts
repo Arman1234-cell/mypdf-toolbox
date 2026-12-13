@@ -80,7 +80,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        title: "200% Secure & Free",
+        title: "100% Secure & Free",
         body: "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own.",
       },
       {
@@ -153,7 +153,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
@@ -221,7 +221,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
@@ -274,7 +274,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
@@ -336,7 +336,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
@@ -401,7 +401,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
@@ -454,7 +454,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        title: "200% Secure & Free",
+        title: "100% Secure & Free",
         body: "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own.",
       },
       {
@@ -515,7 +515,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        title: "200% Secure & Free",
+        title: "100% Secure & Free",
         body: "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own.",
       },
       {
@@ -574,7 +574,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
@@ -647,7 +647,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
@@ -744,7 +744,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere."
       },
       {
@@ -796,7 +796,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks."
       },
       {
@@ -848,7 +848,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
@@ -909,7 +909,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. Your password is never sent to any server."
       },
       {
@@ -970,7 +970,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere."
       },
       {
@@ -1021,7 +1021,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
@@ -1090,7 +1090,7 @@ export const tools: ToolDefinition[] = [
     ],
     features: [
       {
-        "title": "200% Secure & Free",
+        "title": "100% Secure & Free",
         "body": "All files are processed with high security and are never stored or uploaded anywhere."
       },
       {
