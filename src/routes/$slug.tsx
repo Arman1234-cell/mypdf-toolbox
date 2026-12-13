@@ -226,6 +226,10 @@ export const Route = createFileRoute("/$slug")({
               price: "0",
               priceCurrency: "USD",
             },
+            speakable: {
+              "@type": "SpeakableSpecification",
+              cssSelector: ["h1", "main p"],
+            },
           }),
         },
         {
