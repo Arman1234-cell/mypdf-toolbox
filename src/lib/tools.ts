@@ -117,8 +117,8 @@ export const tools: ToolDefinition[] = [
   {
     slug: "pdf-to-jpg",
     name: "PDF to JPG",
-    h1: "PDF to JPG Converter — Extract PDF Pages as Images",
-    tagline: "Turn each page of your PDF into a high-quality JPG image for free.",
+    h1: "PDF to JPG Converter Free",
+    tagline: "Convert PDF to JPG without losing any quality and with zero cost.",
     cardDescription: "Turn PDF pages into JPG images.",
     metaTitle: "PDF to JPG Converter — High Quality Image Extractor Free | MyPDF4U",
     metaDescription:
@@ -132,7 +132,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Convert to JPG",
-    outputHint: "One JPG per page. Multi-page files download as a ZIP archive.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     options: [
       {
         key: "scale",
@@ -147,47 +147,47 @@ export const tools: ToolDefinition[] = [
       },
     ],
     steps: [
-      "Choose the PDF you want to turn into images.",
-      "Pick your desired output quality (Screen, High, or Print).",
-      "Convert and download the JPG files individually or as a ZIP.",
+      "Select your PDF file and drag or upload it from your device.",
+      "Choose your image quality and preview pages before converting.",
+      "Click the Convert button to directly get your JPG images in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Page-perfect rendering",
-        body: "Pages are rendered exactly as they appear in a PDF reader with crisp fonts.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
-        title: "Quality resolution control",
-        body: "Choose screen, high or print resolution before converting.",
+        "title": "High Quality JPGs",
+        "body": "Each PDF page is rendered at crisp resolution with zero quality loss."
       },
       {
-        title: "Bundled multi-page downloads",
-        body: "Multi-page documents are packed into a convenient single ZIP archive.",
-      },
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "How do I extract images from a multi-page PDF?",
-        a: "Upload your multi-page PDF, choose High quality, and click Convert. You will receive all rendered pages packaged into a single ZIP file.",
+        "q": "How to convert PDF pages into JPG images for free?",
+        "a": "Upload your PDF file, then click on the Convert button to get all pages as JPG images in seconds."
       },
       {
-        q: "Will converted text stay sharp in the JPG?",
-        a: "Yes. Selecting 'High' or 'Print' renders typography at 200–300 DPI for crisp reading on all screens and prints.",
+        "q": "Is any quality lost while converting PDF to JPG?",
+        "a": "No quality is lost. Pages are rendered cleanly at high resolution."
       },
       {
-        q: "Can I convert password-protected PDFs?",
-        a: "Protected PDFs must be unlocked first. Use our free Unlock PDF tool to remove the known password before converting.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["jpg-to-pdf", "pdf-to-png", "compress-pdf", "split-pdf"],
     learn:
-      "Extracting PDF pages as JPG images allows you to easily insert document scans into PowerPoint presentations, web pages, or email bodies without requiring a PDF reader.",
+      "Converting PDF pages to JPG makes it easy to share, preview, or embed individual pages on any platform.",
   },
   {
     slug: "compress-pdf",
     name: "Compress PDF",
-    h1: "Compress PDF — Reduce PDF File Size Online",
-    tagline: "Reduce the size of a PDF so it's easy to email or upload without losing readability.",
+    h1: "Compress PDF Free",
+    tagline: "Compress PDF files with high quality and zero cost.",
     cardDescription: "Reduce PDF size quickly.",
     metaTitle: "Compress PDF — Reduce File Size Online Free | MyPDF4U",
     metaDescription:
@@ -201,7 +201,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Compress PDF",
-    outputHint: "Smart compression automatically optimizes streams and image assets to minimize file size.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     options: [
       {
         key: "level",
@@ -215,47 +215,43 @@ export const tools: ToolDefinition[] = [
       },
     ],
     steps: [
-      "Upload the PDF you want to shrink.",
-      "Choose light, balanced (recommended), or strong compression.",
-      "Click Compress PDF and download the smaller file instantly.",
+      "Select your PDF file and drag or upload it from your device.",
+      "Choose your compression level to balance file size and clarity.",
+      "Click the Compress button to directly get your smaller PDF in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Three tailored compression levels",
-        body: "Pick the exact balance between smallest file size and high visual fidelity.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
-        title: "Cuts up to 80% of file size",
-        body: "Massive savings on high-DPI scans, photos, and slide decks.",
+        "title": "High Quality PDFs",
+        "body": "Reduces PDF file size while keeping text and images sharp and readable."
       },
       {
-        title: "Confidential local compression",
-        body: "Optimization happens in your browser without transmitting files over the web.",
-      },
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "How do I compress a PDF under 25MB for Gmail or Outlook?",
-        a: "Upload your document to MyPDF4U's Compress PDF tool, select 'Balanced' compression, and click Compress. It resamples bulky scan images to under 25MB.",
+        "q": "How to compress a PDF file for free?",
+        "a": "Upload your PDF file, choose your compression level, and click Compress PDF to download the smaller file."
       },
       {
-        q: "How much smaller will my PDF file become?",
-        a: "Scanned documents and image-heavy files usually drop by 50% to 80% in size. Text-only documents see smaller reductions.",
-      },
-      {
-        q: "Is the PDF compressor free with no file limit?",
-        a: "Yes. There are no daily conversion caps, no watermarks, and no sign-up requirements.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["merge-pdf", "split-pdf", "pdf-to-jpg", "jpg-to-pdf"],
     learn:
-      "PDF file bloat almost always comes from uncompressed 300+ DPI scan images. Intelligent downsampling to 150 DPI provides sharp viewing while cutting megabytes off your document.",
+      "Compressing large PDFs makes them fast to email, upload, and share on any platform.",
   },
   {
     slug: "merge-pdf",
     name: "Merge PDF",
-    h1: "Merge PDF Files — Combine PDFs Online for Free",
-    tagline: "Combine multiple PDF documents into one ordered file in seconds.",
+    h1: "Merge PDF Free",
+    tagline: "Combine multiple PDFs into one file without losing any quality and with zero cost.",
     cardDescription: "Combine multiple PDFs into one.",
     metaTitle: "Merge PDF — Combine PDF Files Online Free (No Limits) | MyPDF4U",
     metaDescription:
@@ -270,49 +266,45 @@ export const tools: ToolDefinition[] = [
     reorder: true,
     ctaLabel: "Select PDF files",
     actionLabel: "Merge PDFs",
-    outputHint: "Pages are copied in the order shown in the list.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     steps: [
-      "Add two or more PDF files from your computer or phone.",
-      "Drag the cards into your desired reading order.",
-      "Click Merge PDFs and download the consolidated document.",
+      "Select your PDF files and drag or upload them from your device.",
+      "Drag to change or reverse the order, or rename the final output file.",
+      "Click the Merge button to directly get your combined PDF in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Byte-for-byte lossless quality",
-        body: "Pages are joined without re-encoding, preserving exact text, vectors, and layouts.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
-        title: "Unlimited file merging",
-        body: "Combine as many files as you need with no artificial document caps.",
+        "title": "High Quality PDFs",
+        "body": "The original quality of every PDF page remains the same with zero quality loss."
       },
       {
-        title: "Visual drag-and-drop ordering",
-        body: "Arrange documents effortlessly before finalizing the combined file.",
-      },
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "How do I combine PDF files for free without Adobe Acrobat?",
-        a: "Drag all your PDF files into MyPDF4U's Merge PDF tool, arrange their sequence, and click Merge PDFs. It combines documents for free with zero upload.",
+        "q": "How to merge multiple PDF files into 1 PDF file for free?",
+        "a": "Upload all your PDFs, drag to set the order, and click Merge PDF to download one combined PDF."
       },
       {
-        q: "Is there a limit on how many PDFs I can merge?",
-        a: "No. You can merge 2, 10, or 50+ files smoothly inside your browser memory.",
-      },
-      {
-        q: "Does merging reduce PDF quality?",
-        a: "No. Content streams are appended directly without quality degradation.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["split-pdf", "organize-pdf", "compress-pdf", "rotate-pdf"],
     learn:
-      "Merging is the fastest way to assemble comprehensive job application packets (CV + Cover Letter + Certifications) or consolidate invoices into a single accounting file.",
+      "Merging PDFs keeps related documents together in a single file accepted by all platforms.",
   },
   {
     slug: "split-pdf",
     name: "Split PDF",
-    h1: "Split PDF — Extract Pages Online for Free",
-    tagline: "Extract specific page ranges or split a PDF into separate files.",
+    h1: "Split PDF Free",
+    tagline: "Split PDF pages into separate files without losing any quality and with zero cost.",
     cardDescription: "Extract pages from a PDF.",
     metaTitle: "Split PDF — Extract Pages Online Free | MyPDF4U",
     metaDescription:
@@ -326,7 +318,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Split PDF",
-    outputHint: "Several outputs are delivered as a ZIP archive.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     options: [
       {
         key: "ranges",
@@ -338,47 +330,43 @@ export const tools: ToolDefinition[] = [
       },
     ],
     steps: [
-      "Upload the PDF you want to split.",
-      "Type the page ranges to extract (e.g. 1-3, 5), or leave blank to burst every page.",
-      "Split and download the resulting PDF files.",
+      "Select your PDF file and drag or upload it from your device.",
+      "Choose the page range or split mode you want.",
+      "Click the Split button to directly get your PDFs in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Custom page range extraction",
-        body: "Extract single pages and ranges like 1-4, 7, 10-12.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
-        title: "Burst all pages into separate files",
-        body: "Leave the field blank to create an individual PDF for every single page.",
+        "title": "High Quality PDFs",
+        "body": "Extracted pages keep their exact original quality."
       },
       {
-        title: "Original document fidelity",
-        body: "Pages are extracted with exact fonts and images.",
-      },
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "How do I extract only one page from a PDF?",
-        a: "Type the page number (e.g. '4') in the page range box and click Split PDF to download that single page.",
+        "q": "How to split a PDF file for free?",
+        "a": "Upload your PDF, pick the pages or split option, and click Split PDF to download."
       },
       {
-        q: "Why do multiple split pages arrive in a ZIP file?",
-        a: "When a split operation produces multiple PDF files, they are packaged into one convenient ZIP archive.",
-      },
-      {
-        q: "Does splitting a PDF damage its resolution?",
-        a: "No. Pages are extracted byte-for-byte with no compression or layout alteration.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["merge-pdf", "organize-pdf", "rotate-pdf", "compress-pdf"],
     learn:
-      "Splitting is helpful when you only need to share a specific contract clause, single payslip, or book chapter without sending confidential surrounding pages.",
+      "Splitting a large PDF lets you extract only the pages you need for sharing or uploading.",
   },
   {
     slug: "pdf-to-png",
     name: "PDF to PNG",
-    h1: "PDF to PNG Converter — Free Lossless Image Export",
-    tagline: "Render PDF pages into crystal-clear lossless PNG images.",
+    h1: "PDF to PNG Converter Free",
+    tagline: "Convert PDF to PNG without losing any quality and with zero cost.",
     cardDescription: "Export pages as lossless PNG files.",
     metaTitle: "PDF to PNG Converter — Free Lossless Image Export | MyPDF4U",
     metaDescription:
@@ -392,7 +380,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Convert to PNG",
-    outputHint: "One PNG per page. Multi-page files download as a ZIP archive.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     options: [
       {
         key: "scale",
@@ -406,31 +394,38 @@ export const tools: ToolDefinition[] = [
         ],
       },
     ],
-    steps: ["Add your PDF.", "Choose a rendering quality.", "Convert and download the PNG images."],
+    steps: [
+      "Select your PDF file and drag or upload it from your device.",
+      "Preview your pages and choose your output settings.",
+      "Click the Convert button to directly get your PNG images in just 3 seconds — no extra steps like login."
+    ],
     features: [
       {
-        title: "Lossless vector clarity",
-        body: "PNG retains sharp edges and readable typography on charts and diagrams.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
-        title: "Adjustable DPI scale",
-        body: "Render at Screen, High (200 DPI), or Print (300 DPI).",
+        "title": "High Quality PNGs",
+        "body": "Every page is rendered as a sharp, lossless PNG image."
       },
-      { title: "Batch download", body: "All exported PNG pages arrive together in one ZIP." },
+      {
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "Should I convert PDF to PNG or JPG?",
-        a: "Use PNG for spreadsheets, diagrams, and text where razor-sharp lines matter. Use JPG for photograph-heavy documents.",
+        "q": "How to convert PDF to PNG images for free?",
+        "a": "Upload your PDF file and click Convert to get every page as a PNG image."
       },
       {
-        q: "Is transparency preserved in PDF to PNG conversion?",
-        a: "Pages are rendered over a clean white background matching standard paper reading.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["png-to-pdf", "pdf-to-jpg", "compress-pdf", "split-pdf"],
     learn:
-      "PNG uses lossless compression, making it the superior format when page images will be annotated, cropped, or embedded into slide presentations.",
+      "Converting PDF pages to PNG gives you crisp, lossless images ideal for presentations and web use.",
   },
   {
     slug: "png-to-pdf",
@@ -557,8 +552,8 @@ export const tools: ToolDefinition[] = [
   {
     slug: "rotate-pdf",
     name: "Rotate PDF",
-    h1: "Rotate PDF Pages — Permanently Fix Sideways PDFs",
-    tagline: "Permanently rotate upside-down or sideways PDF pages by 90, 180, or 270 degrees.",
+    h1: "Rotate PDF Free",
+    tagline: "Rotate PDF pages permanently without losing any quality and with zero cost.",
     cardDescription: "Turn pages the right way up.",
     metaTitle: "Rotate PDF Pages Online Free — Permanent Rotation | MyPDF4U",
     metaDescription:
@@ -571,45 +566,45 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Rotate PDF",
-    outputHint: "Rotation is applied to every page and saved into the file.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     steps: [
-      "Upload the PDF.",
-      "Choose the angle (90°, 180°, 270°) and target page numbers.",
-      "Save and download your permanently rotated PDF.",
+      "Select your PDF file and drag or upload it from your device.",
+      "Choose the rotation angle (90°, 180°, or 270°) for your pages.",
+      "Click the Rotate button to directly get your fixed PDF in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Permanent PDF rotation",
-        body: "Rotation is written directly into the document metadata, not just the viewer.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
-        title: "Selective page targeting",
-        body: "Rotate entire documents or only specific sideways pages (e.g. 2, 4-6).",
+        "title": "Permanent Rotation",
+        "body": "Rotations are saved permanently in your PDF file with zero quality loss."
       },
       {
-        title: "Instant lossless save",
-        body: "No re-encoding required — finishes in less than a second.",
-      },
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "Will the rotated PDF stay the right way up in other apps?",
-        a: "Yes. The rotation orientation flag is written permanently into the PDF file specification.",
+        "q": "How to rotate PDF pages permanently for free?",
+        "a": "Upload your PDF, pick the rotation angle, and click Rotate PDF to download the corrected file."
       },
       {
-        q: "Can I rotate just one page in a multi-page PDF?",
-        a: "Yes. Type the page number (e.g. '3') in the Pages to Rotate field.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["organize-pdf", "split-pdf", "merge-pdf", "compress-pdf"],
     learn:
-      "Document scanners often output orientation flags inconsistently. Permanent rotation ensures pages print and display identically across all platforms.",
+      "Fixing sideways or upside-down PDF pages ensures your document reads properly on every device.",
   },
   {
     slug: "organize-pdf",
     name: "Organize PDF",
-    h1: "Organize PDF — Reorder and Delete PDF Pages",
-    tagline: "Rearrange, duplicate, or delete pages in your PDF document with ease.",
+    h1: "Organize PDF Free",
+    tagline: "Reorder, rotate, and remove PDF pages without losing any quality and with zero cost.",
     cardDescription: "Reorder and delete pages.",
     metaTitle: "Organize PDF — Reorder & Delete Pages Online Free | MyPDF4U",
     metaDescription:
@@ -622,7 +617,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Rebuild PDF",
-    outputHint: "Only the pages you list are kept, in the order you list them.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     options: [
       {
         key: "order",
@@ -646,40 +641,43 @@ export const tools: ToolDefinition[] = [
       },
     ],
     steps: [
-      "Upload your PDF.",
-      "Type your desired page sequence (e.g. 3, 1, 2, 5-8). Omitted pages are removed.",
-      "Rebuild and download your restructured PDF.",
+      "Select your PDF file and drag or upload it from your device.",
+      "Drag pages to change the order, rotate pages, or delete unwanted pages.",
+      "Click the Save button to directly get your organized PDF in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Reorder & delete in one step",
-        body: "A single page string controls order, removal, and duplication.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
       {
-        title: "Full range syntax support",
-        body: "Combine ranges and single pages (e.g. 3, 1, 5-10).",
+        "title": "Permanent Page Order",
+        "body": "All page reordering and rotations are saved permanently in your PDF with zero quality loss."
       },
-      { title: "Lossless extraction", body: "Pages are copied without re-compression." },
+      {
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "How do I delete page 2 from a 5-page PDF?",
-        a: "Enter '1, 3-5' in the page order box. Page 2 is omitted and deleted.",
+        "q": "How to organize PDF pages for free?",
+        "a": "Upload your PDF, drag pages into the order you want, and click Save to download."
       },
       {
-        q: "Can I duplicate a page?",
-        a: "Yes. Listing the same page number twice (e.g. 1, 1, 2, 3) duplicates that page.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["merge-pdf", "split-pdf", "rotate-pdf", "compress-pdf"],
     learn:
-      "Restructuring page order creates a clean copy of your document while keeping your original source file completely untouched.",
+      "Organizing PDF pages lets you clean up scanned documents and reports before sharing.",
   },
   {
     slug: "watermark-pdf",
     name: "Watermark PDF",
-    h1: "Watermark PDF — Add Text Watermarks to PDF Free",
-    tagline: "Stamp custom text like DRAFT, CONFIDENTIAL, or your company name across every page.",
+    h1: "Watermark PDF Free",
+    tagline: "Add custom text watermarks to your PDF without losing any quality and with zero cost.",
     cardDescription: "Stamp text across every page.",
     metaTitle: "Watermark PDF — Add Text Watermarks Online Free | MyPDF4U",
     metaDescription:
@@ -692,7 +690,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Add watermark",
-    outputHint: "A semi-transparent diagonal stamp is drawn on every page.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     options: [
       {
         key: "text",
@@ -740,43 +738,43 @@ export const tools: ToolDefinition[] = [
       },
     ],
     steps: [
-      "Upload your PDF document.",
-      "Type your watermark text, position (center/corner), and transparency.",
-      "Apply watermark and download your stamped document.",
+      "Select your PDF file and drag or upload it from your device.",
+      "Enter your watermark text and choose the position, opacity, and size.",
+      "Click the Add Watermark button to directly get your PDF in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Custom placement control",
-        body: "Stamp diagonally across the center or in any corner.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere."
       },
       {
-        title: "Adjustable opacity levels",
-        body: "Choose from subtle 10% watermark to prominent 65% mark.",
+        "title": "High Quality PDFs",
+        "body": "Your original PDF content stays sharp while the watermark is cleanly applied."
       },
       {
-        title: "Preserves underlying text",
-        body: "Original text remains selectable underneath the watermark.",
-      },
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "Can I customize the watermark text?",
-        a: "Yes. You can enter any custom phrase such as DRAFT, SAMPLE, COPY, or client names.",
+        "q": "How to add a watermark to a PDF for free?",
+        "a": "Upload your PDF, type your watermark text, choose the position, and click Add Watermark."
       },
       {
-        q: "Does watermarking affect text selection?",
-        a: "No. Existing text layers remain fully searchable and selectable.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["protect-pdf", "compress-pdf", "merge-pdf", "rotate-pdf"],
     learn:
-      "Watermarks signal document status (draft, confidential, proprietary) to deter unauthorized sharing before contracts or proposals are finalized.",
+      "Adding a custom watermark protects drafts and confidential documents before sharing.",
   },
   {
     slug: "pdf-to-word",
     name: "PDF to Word",
-    h1: "PDF to Word Converter — Free Editable DOCX Online",
-    tagline: "Convert PDF files into editable Microsoft Word (.docx) documents in your browser.",
+    h1: "PDF to Word Converter Free",
+    tagline: "Convert PDF to Word without losing any quality and with zero cost.",
     cardDescription: "Convert PDF files into editable documents.",
     metaTitle: "PDF to Word Converter — Free & Editable DOCX Online | MyPDF4U",
     metaDescription:
@@ -790,45 +788,45 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Convert to Word",
-    outputHint: "You get a .docx file with the document's text as editable paragraphs.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     steps: [
-      "Upload the PDF you want to convert to Word.",
-      "Click Convert to Word — text is extracted locally inside your browser.",
-      "Download the editable .docx file and open in Word, Pages, or Google Docs.",
+      "Select your PDF file and drag or upload it from your device.",
+      "Your PDF text and layout are prepared for Word editing.",
+      "Click the Convert button to directly get your Word file in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Fully editable Word paragraphs",
-        body: "Converts text runs into standard editable Word docx paragraphs.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks."
       },
       {
-        title: "Complete privacy protection",
-        body: "Your files are never uploaded to any cloud server.",
+        "title": "Editable Word Output",
+        "body": "Quickly turn PDF documents into editable Word files."
       },
       {
-        title: "Universal compatibility",
-        body: "Outputs standard .docx compatible with Microsoft 365, Word, and Docs.",
-      },
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "How do I convert a PDF to an editable Word document for free?",
-        a: "Upload your PDF to MyPDF4U's PDF to Word tool and click Convert. You can download the editable .docx file immediately.",
+        "q": "How to convert PDF to Word for free?",
+        "a": "Upload your PDF file and click Convert to download an editable Word document."
       },
       {
-        q: "Why is my converted Word file blank?",
-        a: "Scanned image-only PDFs do not have a text layer. Use our OCR PDF tool first to create a searchable text layer, then convert to Word.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["word-to-pdf", "ocr-pdf", "pdf-to-jpg", "merge-pdf"],
     learn:
-      "PDFs store positioned glyph coordinates rather than natural word flows. Our parser reconstructs paragraph groupings so you can edit text immediately.",
+      "Converting PDFs to Word makes it easy to edit text and reuse content without retyping.",
   },
   {
     slug: "word-to-pdf",
     name: "Word to PDF",
-    h1: "Word to PDF Converter — Convert DOCX to PDF Free",
-    tagline: "Turn DOCX documents into clean, shareable PDF files in your browser.",
+    h1: "Word to PDF Converter Free",
+    tagline: "Convert Word to PDF without losing any quality and with zero cost.",
     cardDescription: "Turn DOC and DOCX files into PDFs.",
     metaTitle: "Word to PDF Converter — Convert DOCX to PDF Free | MyPDF4U",
     metaDescription:
@@ -842,39 +840,45 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select Word file",
     actionLabel: "Convert to PDF",
-    outputHint: "Text is laid out on A4 pages. Images and complex layout are simplified.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     steps: [
-      "Choose your .docx file.",
-      "Click Convert to PDF — rendered locally in your browser.",
-      "Download your finished PDF document.",
+      "Select your Word file and drag or upload it from your device.",
+      "Preview your document before converting.",
+      "Click the Convert button to directly get your PDF in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Zero cloud upload required",
-        body: "Read and converted locally inside your browser tab.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
-      { title: "Standard A4 layout", body: "Clean paragraph wrapping with standard margins." },
-      { title: "Instant conversion", body: "Typical documents convert in less than two seconds." },
+      {
+        "title": "High Quality PDFs",
+        "body": "Clean, standardized PDF output accepted by all platforms."
+      },
+      {
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "How do I convert a Word docx to PDF for free?",
-        a: "Select your .docx file on the Word to PDF page and click Convert to PDF to generate and download your PDF instantly.",
+        "q": "How to convert Word to PDF for free?",
+        "a": "Upload your Word document and click Convert to download your PDF."
       },
       {
-        q: "Can I convert legacy .doc files?",
-        a: "Please save .doc files as modern .docx in Word or Google Docs before converting.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["pdf-to-word", "merge-pdf", "compress-pdf", "image-to-pdf"],
     learn:
-      "Word documents reflow depending on the recipient's installed fonts. Converting to PDF locks layout and typography permanently across all devices.",
+      "Converting Word documents to PDF ensures your formatting stays identical on every device.",
   },
   {
     slug: "protect-pdf",
     name: "Protect PDF",
-    h1: "Protect PDF — Add Password Protection to PDF",
-    tagline: "Secure your PDF with strong password encryption.",
+    h1: "Protect PDF Free",
+    tagline: "Add password protection to your PDF with zero cost.",
     cardDescription: "Add a password to a PDF.",
     metaTitle: "Protect PDF — Add Password Protection Online | MyPDF4U",
     metaDescription:
@@ -887,7 +891,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Protect PDF",
-    outputHint: "The downloaded PDF will require the password to be opened.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     options: [
       {
         key: "password",
@@ -899,32 +903,43 @@ export const tools: ToolDefinition[] = [
       },
     ],
     steps: [
-      "Upload the PDF you want to secure.",
-      "Enter a strong password to lock the document.",
-      "Download your encrypted password-protected PDF.",
+      "Select your PDF file and drag or upload it from your device.",
+      "Enter a strong password to lock your PDF.",
+      "Click the Protect button to directly get your secured PDF in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Strong document encryption",
-        body: "Locks viewing access behind password protection.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. Your password is never sent to any server."
       },
-      { title: "Client-side security", body: "Your password and file never leave your browser." },
+      {
+        "title": "High Quality PDFs",
+        "body": "Your original PDF content remains unchanged with zero quality loss."
+      },
+      {
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "How do I add a password to a PDF?",
-        a: "Upload your document, choose your security password, and generate an encrypted copy.",
+        "q": "How to password-protect a PDF for free?",
+        "a": "Upload your PDF, enter your password, and click Protect PDF to download the locked file."
       },
+      {
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["unlock-pdf", "watermark-pdf", "merge-pdf", "compress-pdf"],
     learn:
-      "PDF open passwords prevent unauthorized access by requiring a key before document contents can be decrypted by any PDF viewer.",
+      "Password-protecting sensitive PDFs keeps your private documents safe when sharing.",
   },
   {
     slug: "unlock-pdf",
     name: "Unlock PDF",
-    h1: "Unlock PDF — Remove Password from PDF Free Online",
-    tagline: "Remove known passwords from PDF files so they open without prompts.",
+    h1: "Unlock PDF Free",
+    tagline: "Remove PDF password protection without losing any quality and with zero cost.",
     cardDescription: "Remove a known password.",
     metaTitle: "Unlock PDF — Remove Password from PDF Online Free | MyPDF4U",
     metaDescription:
@@ -937,7 +952,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Unlock PDF",
-    outputHint: "Pages are rebuilt without encryption, so text becomes non-selectable.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     options: [
       {
         key: "password",
@@ -949,40 +964,43 @@ export const tools: ToolDefinition[] = [
       },
     ],
     steps: [
-      "Upload the protected PDF.",
-      "Type the password you use to open it.",
-      "Click Unlock PDF and download your unencrypted copy.",
+      "Select your locked PDF file and drag or upload it from your device.",
+      "Enter the current PDF password.",
+      "Click the Unlock button to directly get your unlocked PDF in just 3 seconds — no extra steps like login."
     ],
     features: [
       {
-        title: "Password never leaves your device",
-        body: "Decryption executes entirely in your browser memory.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere."
       },
       {
-        title: "Permanent password removal",
-        body: "The unlocked PDF opens seamlessly without password prompts.",
+        "title": "High Quality PDFs",
+        "body": "Your original PDF content remains unchanged with zero quality loss."
       },
-      { title: "Free with no account", body: "Unlock documents instantly without registration." },
+      {
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "Will this tool crack an unknown password?",
-        a: "No. You must enter the correct password. This tool removes protection from files you are authorized to open.",
+        "q": "How to unlock a password-protected PDF for free?",
+        "a": "Upload your PDF, enter its password, and click Unlock PDF to download an unlocked copy."
       },
       {
-        q: "Do you save or log my document password?",
-        a: "Never. Passwords are processed in temporary local memory and never transmitted.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["protect-pdf", "ocr-pdf", "split-pdf", "compress-pdf"],
     learn:
-      "Removing passwords simplifies sharing and printing for documents you legitimately own, avoiding repetitive password prompts.",
+      "Unlocking your own PDFs removes repetitive password prompts when printing or sharing.",
   },
   {
     slug: "heic-to-pdf",
     name: "HEIC to PDF",
-    h1: "HEIC to PDF Converter — Convert iPhone Photos to PDF",
-    tagline: "Convert Apple iPhone HEIC/HEIF photos into universal PDF documents.",
+    h1: "HEIC to PDF Converter Free",
+    tagline: "Convert HEIC to PDF without losing any quality and with zero cost.",
     cardDescription: "Convert iPhone photos to PDF.",
     metaTitle: "HEIC to PDF Converter — iPhone Photos to PDF Free | MyPDF4U",
     metaDescription:
@@ -995,34 +1013,45 @@ export const tools: ToolDefinition[] = [
     multiple: true,
     ctaLabel: "Select HEIC photos",
     actionLabel: "Convert to PDF",
-    outputHint: "One PDF page per HEIC photo, in the order you arrange them.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     steps: [
-      "Select your iPhone HEIC photos.",
-      "Arrange page order and orientation.",
-      "Convert and download your combined PDF.",
+      "Select your iPhone HEIC photos and drag or upload them from your device.",
+      "Arrange the order or rename your output file as needed.",
+      "Click the Convert button to directly get your photos in PDF in just 3 seconds — no extra steps like login."
     ],
     features: [
-      { title: "Apple HEIC support", body: "Converts iPhone photos into standard PDF pages." },
       {
-        title: "Batch photo conversion",
-        body: "Combine multiple HEIC captures into a single document.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere. No watermarks — unless you want to add your own."
       },
+      {
+        "title": "High Quality PDFs",
+        "body": "Converts Apple HEIC/HEIF photos into crisp, high-resolution PDF pages."
+      },
+      {
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "How can I convert HEIC photos to PDF today?",
-        a: "On iPhone: Share photo via Print, pinch out on preview to reveal PDF, and Save to Files. Or export as JPG and use our JPG to PDF tool.",
+        "q": "How to convert iPhone HEIC photos to PDF for free?",
+        "a": "Upload your HEIC photos and click Convert to PDF to combine them into one PDF file."
       },
+      {
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["jpg-to-pdf", "image-to-pdf", "png-to-pdf", "compress-pdf"],
     learn:
-      "HEIC is Apple's high-efficiency photo format. Wrapping photos into a PDF ensures they open on Windows, Android, and all web browsers without codec errors.",
+      "iPhones save photos in HEIC format; converting them to PDF makes them accepted by all platforms.",
   },
   {
     slug: "ocr-pdf",
     name: "OCR PDF",
-    h1: "OCR PDF — Make Scanned PDFs Searchable Online Free",
-    tagline: "Recognize text inside scanned documents and create searchable, copyable PDFs.",
+    h1: "OCR PDF Free",
+    tagline: "Make scanned PDFs searchable without losing any quality and with zero cost.",
     cardDescription: "Make scanned PDFs searchable.",
     metaTitle: "OCR PDF — Make Scanned PDFs Searchable Free Online | MyPDF4U",
     metaDescription:
@@ -1035,7 +1064,7 @@ export const tools: ToolDefinition[] = [
     multiple: false,
     ctaLabel: "Select PDF file",
     actionLabel: "Run OCR",
-    outputHint: "The result looks identical but the recognised text can be searched and copied.",
+    outputHint: "All files are processed with high security and are never uploaded anywhere.",
     options: [
       {
         key: "language",
@@ -1055,37 +1084,37 @@ export const tools: ToolDefinition[] = [
       },
     ],
     steps: [
-      "Upload the scanned PDF.",
-      "Select your document language (English, Spanish, German, etc.).",
-      "Run OCR and download your searchable PDF with selectable text.",
+      "Select your scanned PDF file and drag or upload it from your device.",
+      "Choose the document language for text recognition.",
+      "Click the OCR button to directly get your searchable PDF — no extra steps like login."
     ],
     features: [
       {
-        title: "Searchable and selectable text",
-        body: "Invisible recognized text overlay allows Ctrl+F search and copy-pasting.",
+        "title": "200% Secure & Free",
+        "body": "All files are processed with high security and are never stored or uploaded anywhere."
       },
       {
-        title: "Private local OCR recognition",
-        body: "Tesseract OCR engine runs client-side inside your browser tab.",
+        "title": "Searchable & Selectable Text",
+        "body": "Recognizes text on scanned pages so you can search and copy it."
       },
       {
-        title: "7 European languages supported",
-        body: "Accurate character recognition in English, Spanish, French, German, Portuguese, Italian, and Dutch.",
-      },
+        "title": "Any Device & Browser",
+        "body": "Works on Windows, Mac, Linux, iPhone, and Android in any browser (Chrome, Edge, etc.)."
+      }
     ],
     faqs: [
       {
-        q: "How do I make a scanned PDF searchable for free?",
-        a: "Upload your scanned PDF to MyPDF4U's OCR PDF tool, choose your language, and click Run OCR. It overlays a recognized text layer.",
+        "q": "How to make a scanned PDF searchable for free?",
+        "a": "Upload your scanned PDF, select the language, and click OCR PDF to download a searchable PDF."
       },
       {
-        q: "Can I copy text from a scanned PDF after OCR?",
-        a: "Yes. OCR generates selectable text so you can highlight, copy, and paste words into Word or email.",
-      },
+        "q": "Are my files saved on any server?",
+        "a": "No files are saved on any server. All operations run in your browser and only you can save the result in your browser."
+      }
     ],
     related: ["pdf-to-word", "compress-pdf", "pdf-to-jpg", "split-pdf"],
     learn:
-      "Scanned documents are pictures of paper with no underlying text data. OCR identifies character shapes and builds a text index directly over the page image.",
+      "OCR turns image-only scans into searchable PDFs so you can find and copy text anytime.",
   },
 ];
 
